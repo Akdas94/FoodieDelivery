@@ -1,0 +1,57 @@
+<div class="container mt-4" *ngIf="agent">
+    <div class="mb-3">
+        <button class="btn btn-outline-secondary back-button" (click)="goBack()">
+            ← Back to Agent List
+        </button>
+    </div>
+
+    <!-- 👋 Welcome Header -->
+    <h3 class="mb-4 text-center">Welcome {{ agent.name }}</h3>
+
+    <!-- 🔄 Two-Column Layout -->
+    <div class="row mb-4" style="min-height: 320px;">
+        <!-- 🧍 Personal Details -->
+        <div class="col-md-6">
+            <div class="card p-3 shadow-sm h-100">
+                <h5 class="mb-3">👤 Personal Details</h5>
+                <p><strong>Agent ID : </strong> {{ agent.agentID }}</p>
+                <p><strong>Phone : </strong> {{ agent.phone }}</p>
+                <p><strong>Email : </strong> {{ agent.email }}</p>
+                <p><strong>Status : </strong> {{ agent.status }}</p>
+                <p><strong>Current Order ID : </strong> {{ agent.currentOrderID || 'None' }}</p>
+                <p><strong>Total Earnings : </strong> ₹{{ agent.totalEarning }}</p>
+            </div>
+        </div>
+
+        <!-- 📦 Current Delivery -->
+        <div class="col-md-6">
+            <div class="card p-3 shadow-sm h-100">
+                <h5 class="mb-3">🚚 Current Delivery</h5>
+                <div *ngIf="currentOrder; else noOrder">
+                    <p><strong>Order ID : </strong> {{ currentOrder.orderID }}</p>
+                    <p><strong>Drop : </strong> {{ currentOrder.deliveryAddress.fullAddress }}</p>
+                    <p><strong>Total : </strong> ₹{{ currentOrder.totalAmount }}</p>
+                    <p><strong>Status : </strong> {{ currentOrder.status }}</p>
+                    
+                    <button class="btn btn-sm btn-success mt-2" (click)="markAsDelivered(currentOrder)">
+                        Mark as Delivered
+                    </button>
+                    <!-- 🎉 Delivery Animation -->
+                    <div *ngIf="deliveryConfirmed" class="mt-3 text-success animate__animated animate__fadeIn">
+                        <i class="bi bi-check-circle-fill"></i> Delivery marked as completed!
+                    </div>
+                </div>
+                <ng-template #noOrder>
+                    <p class="text-muted">No active delivery assigned.</p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📊 Summary Stats -->
+    <div class="row text-center">
+        <div class="col-md-4 stat-box">💰 Today’s Earnings: ₹{{ agent.todayEarning }}</div>
+        <div class="col-md-4 stat-box">📦 Deliveries Done: {{ agent.totalDeliveries }}</div>
+        <div class="col-md-4 stat-box">⭐ Rating: {{ agent.rating }}</div>
+    </div>
+</div>

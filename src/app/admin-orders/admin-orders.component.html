@@ -1,0 +1,82 @@
+<app-admin-header></app-admin-header>
+
+<!-- 🎉 Assignment Notification Banner (Fixed at Top) -->
+<div *ngIf="assignmentBanner.show" class="assignment-banner animate__animated animate__fadeInDown">
+    <i class="bi bi-truck"></i>
+    Order #{{ assignmentBanner.orderID }} has been assigned to <strong>{{ assignmentBanner.agentName }}</strong>!
+</div>
+
+<div class="container mt-4 mb-5">
+    <h3 class="fw-bold mb-4 text-center">📦 Order Overview</h3>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs order-tabs mb-4" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" [class.active]="activeTab === 'pending'" (click)="setActiveTab('pending')">🟠
+                Pending</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" [class.active]="activeTab === 'assigned'" (click)="setActiveTab('assigned')">🔵 Out
+                for Delivery</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" [class.active]="activeTab === 'delivered'" (click)="setActiveTab('delivered')">🟢
+                Delivered</button>
+        </li>
+    </ul>
+
+    <!-- Order Grid -->
+    <div class="tab-transition row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <ng-container *ngIf="getOrdersForTab(activeTab).length > 0; else noOrdersMessage">
+            <div class="col" *ngFor="let order of getOrdersForTab(activeTab)">
+                <div class="card order-card h-100" [ngClass]="activeTab">
+                    <div class="card-body">
+                        <h5 class="card-title">Order #{{ order.orderID }}</h5>
+                        <p><strong>Order Status : </strong> <span class="badge status-badge">{{ order.status }}</span></p>
+                        <p><strong>Delivery Address : </strong> {{ order.deliveryAddress.fullAddress }}</p>
+                        <p><strong>Items : </strong></p>
+                        <ul>
+                            <li *ngFor="let item of order.items">{{ item.name }} × {{ item.quantity }}</li>
+                        </ul>
+                        <p><strong>Total Amount : </strong> ₹{{ order.totalAmount }}</p>
+
+                        <!-- Agent Assignment -->
+                        <ng-container *ngIf="activeTab === 'pending'">
+                            <div class="assignment-panel mt-3">
+                                <label>Assign Agent:</label>
+                                <select [(ngModel)]="selectedAgent[order.orderID]"
+                                    class="form-select form-select-sm mb-2">
+                                    <option [ngValue]="null">Select Agent</option>
+                                    <option *ngFor="let agent of agents" [ngValue]="agent">
+                                        {{ agent.name }} ({{ agent.phone }})
+                                    </option>
+                                </select>
+                                <button class="btn btn-sm btn-outline-primary w-100"
+                                    (click)="assignAgent(order.orderID, selectedAgent[order.orderID])"
+                                    [disabled]="!selectedAgent[order.orderID]">
+                                    Assign Agent
+                                </button>
+                            </div>
+                        </ng-container>
+
+                        <!-- Assigned Agent Info -->
+                        <ng-container *ngIf="activeTab === 'assigned'">
+                            <p><strong>Assigned Agent:</strong> {{ order.agentName || '—' }}</p>
+                        </ng-container>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+
+        <!-- Fallback Message -->
+        <ng-template #noOrdersMessage>
+            <div class="d-flex justify-content-center align-items-center vh-100 w-100">
+                <div class="alert alert-info text-center px-4 py-3">
+                    <strong>ℹ️ No orders found!</strong>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</div>
+
+<app-admin-footer></app-admin-footer>

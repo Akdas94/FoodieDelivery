@@ -14,7 +14,8 @@
 .container {
     display: flex;
     width: 450px;
-    height: 500px;
+    /* INCREASED HEIGHT TO PREVENT SIZE CHANGE ON ERROR AND AFTER REMOVING SOCIAL BUTTONS */
+    height: 400px; 
     /* background-color: #fff; */
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
@@ -51,10 +52,20 @@
     text-align: center;
 }
 
+/* ------------------------------------------- */
+/* NEW: Input Field Wrapper to Fix Form Size */
+/* ------------------------------------------- */
+.input-field-wrap {
+    /* Reserve space for the input group AND the error message */
+    min-height: 80px; /* Adjust this value if needed (12px padding + 1px border * 2 + 1rem font-size = approx 40px for input. Reserve ~20px for margin/error) */
+    position: relative;
+    margin-bottom: 5px; /* Reduced margin to minimize extra space */
+}
+
 /* Input group with icons */
 .input-group {
     position: relative;
-    margin-bottom: 20px;
+    margin-bottom: 0px; /* Removed margin from input-group itself */
 }
 
 .input-group i {
@@ -62,7 +73,7 @@
     top: 50%;
     left: 12px;
     transform: translateY(-50%);
-    color: #fc8019;
+    color: #f97316; /* Updated to main theme orange from cart/checkout */
     font-size: 1rem;
 }
 
@@ -76,8 +87,14 @@
 }
 
 .input-group input:focus {
-    border-color: #fc8019;
+    border-color: #f97316; /* Updated to main theme orange from cart/checkout */
     outline: none;
+    /* Added focus shadow from checkout.css theme */
+    box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.25);
+}
+
+.input-group input.error {
+    border-color: #dc3545 !important;
 }
 
 .input-group input.error::placeholder {
@@ -85,56 +102,54 @@
     font-weight: 500;
 }
 
+/* ------------------------------------------- */
+/* NEW: Validation Message Styling */
+/* ------------------------------------------- */
+.validation-message {
+    /* Absolute position to prevent changing the form's overall flow/size */
+    position: absolute;
+    bottom: 5px; /* Position it a bit below the input */
+    left: 0;
+    width: 100%;
+    font-size: 0.85rem;
+    line-height: 1.2;
+    padding-left: 5px;
+}
+
+.validation-message small {
+    color: #dc3545 !important;
+    font-weight: 500;
+    display: block;
+}
+
 /* Button */
-button {
+button.login-btn { /* Added .login-btn to target the primary button specifically */
     width: 100%;
     padding: 12px;
-    background-color: #fc8019;
+    background-color: #f97316; /* Updated to main theme orange from cart/checkout */
     color: white;
     border: none;
     border-radius: 8px;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Added transform for hover effect from checkout */
+    margin-top: 10px; /* Added some top margin to separate from input-field-wrap */
 }
 
-button:disabled {
-    background-color: #f5cba7;
+button.login-btn:disabled {
+    background-color: #cccccc; /* Adjusted for better contrast/theme consistency */
     cursor: not-allowed;
 }
 
-button:hover:not(:disabled) {
-    background-color: #e76f00;
+button.login-btn:hover:not(:disabled) {
+    background-color: #e06d15; /* Dark orange from cart/checkout */
+    transform: scale(1.01); /* Subtle hover effect from checkout */
 }
 
-/* Social login buttons */
-.social-login {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-}
+/* Social login buttons - REMOVED */
+/* .social-login {} and related styles are removed */
 
-.social-login button {
-    width: 48%;
-    padding: 10px;
-    font-size: 0.9rem;
-    border-radius: 8px;
-    border: none;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.social-login .google {
-    background-color: #DB4437;
-}
-
-.social-login .facebook {
-    background-color: #4267B2;
-}
 
 /* Links */
 .form-links {
@@ -144,7 +159,7 @@ button:hover:not(:disabled) {
 }
 
 .form-links a {
-    color: #fc8019;
+    color: #f97316; /* Updated to main theme orange from cart/checkout */
     text-decoration: none;
     font-weight: 500;
     margin: 0 5px;
@@ -152,7 +167,7 @@ button:hover:not(:disabled) {
 }
 
 .form-links a:hover {
-    color: #e76f00;
+    color: #e06d15; /* Dark orange from cart/checkout */
 }
 
 /* Slide animation */
@@ -165,7 +180,7 @@ button:hover:not(:disabled) {
     .container {
         flex-direction: column;
         width: 90%;
-        height: auto;
+        height: auto; /* Allow height to adjust on mobile */
     }
 
     .carousel-container {
@@ -176,5 +191,18 @@ button:hover:not(:disabled) {
     .form-container {
         width: 100%;
         padding: 30px 20px;
+    }
+    
+    /* On mobile, remove absolute positioning for better flow */
+    .input-field-wrap {
+        min-height: auto;
+        margin-bottom: 20px;
+    }
+    
+    .validation-message {
+        position: static;
+        margin-top: 5px;
+        padding-left: 0;
+        bottom: auto;
     }
 }

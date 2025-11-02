@@ -91,7 +91,7 @@ import { UserService } from '../user.service';
 export class ProfileComponent implements OnInit {
 
   currentUser: any;
-  activeTab: string = '';
+  activeTab: string = 'profile';
   orders: Order[] = [];
 
 
@@ -118,12 +118,18 @@ export class ProfileComponent implements OnInit {
     }
   ];
 
-  constructor(private authService: AuthService, private router: Router, private OrderService: OrderService, private UserService: UserService) { }
+  constructor(
+    private authService: AuthService, 
+    private router: Router, 
+    private OrderService: OrderService, 
+    private UserService: UserService
+  ) { }
 
   ngOnInit(): void {
     this.currentUser = this.authService.getCurrentUser();
     const userID = this.authService.getUserId();
     this.OrderService.getOrdersByUser(userID).subscribe(data => {
+      console.log(data);
       this.orders = data;
     })
   }

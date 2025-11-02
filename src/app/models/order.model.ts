@@ -14,4 +14,5 @@ export interface Order {
     paymentMethod: number;
     orderDate: string;
     restaurantName: string;
+    razorpayOrderId?: string;
 }

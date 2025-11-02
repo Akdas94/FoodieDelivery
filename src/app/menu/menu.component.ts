@@ -177,8 +177,7 @@ export class MenuComponent implements OnInit {
         `Your cart already contains items from "${this.cart.restaurantName}". `,
         'Close',
         {
-          duration: 4000,
-          panelClass: ['warn-snackbar']
+          duration: 7000,
         }
       );
       return;

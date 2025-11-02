@@ -1,13 +1,16 @@
 import { TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
-import { OrdersService } from './orders.service';
+import { OrderService } from './orders.service';
 
 describe('OrdersService', () => {
-  let service: OrdersService;
+  let service: OrderService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(OrdersService);
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule]
+    });
+    service = TestBed.inject(OrderService);
   });
 
   it('should be created', () => {

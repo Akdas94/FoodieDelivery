@@ -1,27 +1,45 @@
 <app-navbar></app-navbar>
 
-<div class="container py-5">
-  <!-- Page Title -->
-  <h2 class="text-center fw-bold mb-4">Explore Our Menu</h2>
+<div class="container py-5 position-relative"> <!-- Added position-relative for button placement -->
+
+  <!-- NEW: Back to Restaurants Button -->
+  <div class="menu-header">
+    <a routerLink="/restaurant" class="back-link">
+      <i class="bi bi-arrow-left"></i> &nbsp; Back to Restaurant
+    </a>
+    <h1 class="page-title">Menu</h1>
+  </div>
+
+
+  <!-- Page Title & Tagline -->
+  <header class="text-center mb-5">
+    <h2 class="display-4 fw-bolder mb-2 menu-title">{{restaurantName}}</h2>
+    <p class="lead text-muted menu-tagline">
+      Discover fresh, flavorful, and carefully crafted dishes.
+    </p>
+  </header>
 
   <!-- Menu Items Grid -->
-  <div *ngIf="menuItems.length; else noItems" class="row g-4">
-    <div class="col-md-6 col-lg-4" *ngFor="let item of menuItems; trackBy: trackByItemId"> 
-      <div class="card h-100 shadow-sm border-0">
+  <div *ngIf="menuItems.length; else noItems" class="row g-5 justify-content-center">
+    <div class="col-sm-10 col-md-6 col-lg-4" *ngFor="let item of menuItems; trackBy: trackByItemId">
+      <div class="menu-card h-100 shadow-lg border-0 bg-white">
+
         <!-- Item Image -->
-        <img  [src]="item.image_url" class="card-img-top rounded-top"
-          alt="{{ item.name }}" style="height: 200px; object-fit: cover;" />
+        <div class="card-img-wrapper">
+          <img [src]="item.image_url" class="card-img-top" alt="{{ item.name }}" />
+        </div>
 
         <!-- Item Details -->
-        <div class="card-body d-flex flex-column justify-content-between">
-          <div>
-            <h5 class="card-title fw-semibold">{{ item.name }}</h5>
-            <p class="card-text text-muted mb-2">Price: ₹{{ item.price }}</p>
+        <div class="card-body p-4 d-flex flex-column">
+          <h4 class="card-title fw-bold text-truncate">{{ item.name }}</h4>
+
+          <div class="d-flex justify-content-between align-items-center mt-2 mb-3">
+            <span class="item-price fw-bolder">₹{{ item.price }}</span>
           </div>
 
           <!-- Add to Cart Button -->
-          <button class="btn btn-outline-success mt-auto" (click)="addToCart(item)">
-            <i class="bi bi-cart-plus me-2"></i> Add to Cart
+          <button class="btn btn-primary btn-add-to-cart w-100 mt-auto" (click)="addToCart(item)">
+            <i class="bi bi-basket me-2"></i> Add to Cart
           </button>
         </div>
       </div>
@@ -30,23 +48,23 @@
 
   <!-- No Items Message -->
   <ng-template #noItems>
-    <div class="text-center mt-5">
-      <h5 class="text-muted">No menu items available for this restaurant.</h5>
-      <p class="text-secondary">Please check back later or explore other restaurants.</p>
+    <div class="text-center mt-5 p-5 border rounded-3 bg-light">
+      <h4 class="text-danger mb-3">Menu Unavailable</h4>
+      <p class="text-secondary">We are currently updating our menu. Please check back later or explore other
+        restaurants.</p>
     </div>
   </ng-template>
 
   <!-- Proceed to Cart Button -->
-  <div class="text-center mt-5">
-    <button class="btn btn-primary px-4 py-2" (click)="proceedToCart()">
-      <i class="bi bi-bag-check me-2"></i> Proceed to Cart
+  <div class="text-center mt-5 pt-3">
+    <button class="btn btn-lg btn-secondary px-5 py-3 rounded-pill proceed-btn" (click)="proceedToCart()">
+      Proceed to Cart <i class="bi bi-arrow-right-circle-fill me-2"></i>
     </button>
   </div>
 </div>
 
 <div *ngIf="showSnackbar" class="snackbar">
-  {{snackbarMessage}}  <!-- Snackbar message display -->
+  {{snackbarMessage}}
 </div>
-
 
 <app-footer></app-footer>

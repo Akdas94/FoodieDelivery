@@ -1,270 +1,399 @@
-/* navbar */
+/* --- Color and Value Definitions (Matching Checkout Theme) --- */
+/* Primary Orange: #f97316 */
+/* Dark Orange: #e06d15 */
+/* Dark Text: #212529 */
+/* Muted Text: #71717a */
+/* Subtle Background: hsl(220 13% 98%) */
+
+/* Global Navbar Container */
 .navbar {
+  /* ENSURES FULL WIDTH COVERAGE */
   width: 100%;
-  position: sticky;
-  top: 0;
-  z-index: 50;
- 
-  border-bottom: 1px solid hsl(var(--border));
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  padding: 0px;
+  top: 0px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* Slightly stronger shadow */
 }
- 
-.navbar-box{
-  width: 100%;
+
+/* Inner Wrapper for content alignment - **REMOVED max-width** to facilitate full-width control */
+.navbar-box {
+  width: 100%; /* Now covers the full width of the 'navbar' container */
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Distributes primary groups (Left, Search, Links, Right) */
 }
- 
-body {
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    background-color: #f0f0f0;
+
+/* Container for grouping elements for Flexbox control */
+.navbar-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* Standard gap between elements in a group */
 }
- 
+
+/* --- Logo Section (Extreme Left) --- */
 .logo-container {
-    display: flex;
-    /* align-items: center; */
- 
-    background-color: hsla(var(--card), 0.95);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
- 
-    background-color: #ffffff9d;
-    padding: 15px;
-    border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
 }
- 
-.logo-icon {
-    background-color: #ff6600;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-right: 15px;
+
+.logo-image {
+  border-radius: 10px;
+  height: 40px; /* Slightly bigger logo */
+  width: 40px;
+  object-fit: cover;
+  margin-right: 10px;
 }
- 
-.icon-placeholder {
-    font-size: 20px;
-    color: #ffffff;
+.logo-text{
     vertical-align: middle;
 }
- 
+
 .logo-text h1 {
-    font-size: 20px;
-    font-weight: bold;
-    color: #333;
-    margin: 0;
-    line-height: 1.2;
-    margin-right: 30px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #212529;
+  margin: 0;
 }
- 
-.logo-text p {
-    font-size: 12px;
-    color: #777;
-    margin: 0;
-    line-height: 1.2;
+
+.logo-text .tagline {
+  display: block; /* Show tagline for better context next to the big logo */
+  font-size: 0.8rem;
+  color: #71717a;
+  margin: 0;
 }
- 
- 
- 
-/* location */
-/* Container for icon + text */
+
+/* --- Location Indicator (Next to Logo) --- */
 .location-container {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-family: 'Segoe UI', sans-serif;
-  margin-right: 200px;
+  margin-left: 20px; /* Reduced margin */
+  margin-right: 20px;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px; /* Slightly bigger radius */
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  border: 1px solid #e5e7eb; /* Light border by default */
+  position: relative;
 }
- 
-/* Icon styling */
+.location-container:hover {
+  background-color: #fef3c7;
+  border-color: #f97316;
+}
+
 .location-icon {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: #f97316;
+  margin-right: 5px;
 }
- 
-/* "Deliver to" text */
+
+.location-text {
+    line-height: 1;
+}
+
 .deliver-to {
   margin: 0;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #1f2937;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #71717a;
+  line-height: 1.2;
 }
- 
-/* "Current Location" text */
+
 .current-location {
   margin: 0;
-  font-size: 0.75rem;
-  color: #6b7280;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #212529;
+  line-height: 1.2;
 }
- 
- 
-/* search bar  */
- 
-/* Outer container for desktop only */
-.desktop-only {
-  display: flex;
-  justify-content: center;
-  flex: 1;
-  max-width: 28rem;
-  margin: auto  
-}
- 
-/* Wrapper for icon + input */
-.search-wrapper {
+
+/* --- Search Bar (Center and Big) --- */
+.search-bar-container {
+  /* Key change: fixed width for a "somewhat big" center search bar */
+  width: 450px; 
+  min-width: 300px; /* Ensures it doesn't get too small */
+  margin: 0 auto; /* Ensures it centers within its flex space */
   position: relative;
-  width: 100%;
 }
- 
-/* Search icon styling */
+
+.search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-wrapper input {
+  /* Big search bar padding */
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 3.2rem; /* Increased vertical padding and left space */
+  border-radius: 10px; /* Standardized radius */
+  border: 2px solid #ddd; /* Slightly thicker border */
+  background-color: #f9f9f9;
+  font-size: 1rem; /* Bigger text */
+  transition: all 0.2s ease;
+}
+
 .search-icon {
   position: absolute;
-  left: 0.75rem;
+  left: 1rem;
   top: 50%;
   transform: translateY(-50%);
   color: #6b7280;
-  font-size: 1rem;
+  font-size: 1.2rem; /* Bigger icon */
 }
- 
-/* Input styling */
-.search-wrapper input {
-  width: 100%;
-  padding: 0.5rem 1rem 0.5rem 2.5rem;
-  border-radius: 0.5rem;
-  border: 1px solid #e5e7eb;
-  background-color:rgba(169, 169, 169, 0.068) ;
-  font-size: 0.875rem;
-  transition: all 0.2s ease;
-}
- 
-/* Focus state */
+
 .search-wrapper input:focus {
   outline: none;
   border-color: #f97316;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.3);
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25); /* Bigger focus ring */
+  background-color: #fff;
 }
- 
- 
- 
- 
- 
- 
- 
-/* nav links  */
- 
-/* Desktop only */
-.desktop-only {
-  display: none;
+
+/* Search Dropdown */
+.search-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-height: 300px;
+    overflow-y: auto;
+    margin-top: 5px;
 }
- 
-@media (min-width: 768px) {
-  .desktop-only {
-    display: flex;
-    align-items: center;
-    gap: 2.5rem;
-  }
+.search-dropdown .list-group {
+    padding: 0;
+    margin: 0;
+    list-style: none;
 }
- 
-/* Link styling */
-.nav-links a {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #1f2937;
-  text-decoration: none;
-  transition: color 0.2s ease;
+.search-dropdown .list-group-item {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s ease;
 }
- 
-/* Hover effect */
-.nav-links a:hover {
-  color: #f97316;
+.search-dropdown .list-group-item:last-child {
+    border-bottom: none;
 }
- 
-/* Active link */
-.nav-links a.active {
-  color: #f97316;
-  border-bottom: 2px solid #f97316;
+.search-dropdown .list-group-item:hover {
+    background-color: #fff3e0;
+    color: #f97316;
 }
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
-/* action buttons  */
-.action-buttons {
+
+
+/* --- Navigation Links (Justified) --- */
+.nav-links {
   display: flex;
   align-items: center;
-  gap: 0.75rem; /* space-x-3 */
+  /* Key change: pushes the nav links to fill the available space left of cart/profile */
+  flex-grow: 1; 
+  /* Key change: Justify the links within their container */
+  justify-content: space-evenly; 
+  max-width: 400px; /* Limit their max width so they don't stretch too much */
+  margin: 0 1rem; /* Space from search and action buttons */
 }
- 
-/* Ghost icon button style */
+
+.nav-links a {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #555;
+  text-decoration: none;
+  position: relative;
+  padding: 0.25rem 1rem; /* Added padding for better hit area */
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #f97316;
+  background-color: #fff3e0;
+}
+
+.nav-links a.active {
+  color: #f97316;
+  background-color: #fff3e0;
+}
+.nav-links a.active::after {
+  content: none;
+}
+
+/* --- Action Buttons (Extreme Right) --- */
+.right-group {
+  margin-left: auto; /* Ensures the group is pushed to the extreme right */
+}
+
+.action-buttons {
+  /* This container is now inside .right-group */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .btn-ghost-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: transparent;
-  /* width: max-content; */
   border: none;
-  padding: 0.5rem;
-  border-radius: 5px;
+  padding: 1rem; /* Larger padding for better click/tap target */
+  height: 50px;
+  width: 50px;
+  border-radius: 50%; /* Round buttons */
   cursor: pointer;
   position: relative;
-  font-size: 1.25rem; /* icon size */
-  color: #1f2937; /* dark gray */
-  transition: background-color 0.2s ease;
+  font-size: 1.5rem; /* Bigger icons */
+  color: #555;
+  transition: all 0.2s ease;
   text-decoration: none;
 }
- 
+
 .btn-ghost-icon:hover {
-    background-color: #ff6600;
-    color: #ffffff;
+  background-color: #f97316; 
+  color: #ffffff;
 }
- 
-/* Cart badge */
+
 .cart-badge {
   position: absolute;
-  top: -0.25rem;
-  right: -0.25rem;
-  background-color: #dc2626; /* red */
+  top: -5px;
+  right: -5px;
+  background-color: #dc2626; 
   color: white;
-  font-size: 0.75rem;
-  font-weight: 600;
-  height: 1.25rem;
-  width: 1.25rem;
-  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-}
- 
- 
- 
-/* fixed position of nav  */
-.fixedpos{
-  position: fixed;
+  border: 2px solid #fff;
 }
 
 
+/* --- Location Dropdown Styles --- */
+.location-dropdown-icon {
+    font-size: 0.75rem;
+    color: #f97316;
+    transition: transform 0.2s ease;
+    margin-left: 5px;
+}
 
-.search-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  max-height: 300px;
-  overflow-y: auto;
+/* Style for the dropdown list */
+.location-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20; 
+    margin-top: 10px;
+
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 200px;
+    overflow: hidden;
+}
+
+.location-dropdown .list-group {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.location-dropdown .list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    color: #212529;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s ease;
+}
+
+.location-dropdown .list-group-item:last-child {
+    border-bottom: none;
+}
+
+.location-dropdown .list-group-item:hover {
+    background-color: #fff3e0;
+}
+
+.location-dropdown .list-group-item.active {
+    background-color: #fef3c7;
+    font-weight: 600;
+    color: #f97316;
+}
+
+.text-primary-main {
+    color: #f97316 !important;
+}
+
+
+/* --- Responsive Layout (Media Queries) --- */
+
+/* Hide search/links on small screens */
+.desktop-only-item {
+    display: none;
+}
+
+@media (min-width: 992px) {
+    .desktop-only-item {
+        display: flex;
+        align-items: center;
+    }
+}
+
+@media (min-width: 1400px) {
+    /* Optional: Limit content width on super-wide screens */
+    .navbar-box {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+}
+@media (max-width: 1200px) {
+    /* Adjustments for slightly smaller desktop screens */
+    .search-bar-container {
+        width: 350px;
+    }
+    .nav-links {
+        max-width: 350px;
+    }
+    .navbar-box {
+        padding: 0.75rem 1.5rem;
+    }
+}
+@media (max-width: 991px) {
+    /* Mobile/Tablet adjustments */
+    .navbar-box {
+        justify-content: space-between;
+        padding: 0.5rem 1rem;
+    }
+    .location-container,
+    .search-bar-container,
+    .nav-links {
+        display: none; /* Hide location, search, and links on smaller screens */
+    }
+    .logo-text .tagline {
+        display: none;
+    }
+    .logo-text h1 {
+        font-size: 1.35rem;
+    }
+    .logo-image {
+        height: 36px;
+        width: 36px;
+    }
+    .btn-ghost-icon {
+        font-size: 1.3rem;
+        padding: 0.5rem;
+    }
+    .right-group {
+        gap: 0.25rem;
+    }
 }

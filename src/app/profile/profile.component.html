@@ -1,172 +1,180 @@
-<!-- <app-navbar></app-navbar>
-
-<div *ngIf="currentUser">
-  <h2>Welcome, {{ currentUser.name }}!</h2>
-  <p>Customer Id: {{ currentUser.userID }}</p>
-  <p>Email: {{ currentUser.email }}</p>
-  <p>Phone: {{ currentUser.phone }}</p>
-</div>
-
-
-<button (click)="logout()">Logout</button>
-
-
-
-<app-footer></app-footer> -->
 <app-navbar></app-navbar>
 
-<div class="container py-4">
-  <div class="row mb-4">
-    <div class="col-12 d-flex justify-content-between align-items-center">
-      <a routerLink="/" class="text-decoration-none">
-        <i class="bi bi-arrow-left-circle-fill me-2"></i> Back to Home
+<div class="page-wrap bg-subtle">
+  <div class="container-main py-4">
+
+    <div class="checkout-header">
+      <a routerLink="/" class="back-link">
+        <i class="bi bi-arrow-left"></i> &nbsp; Back to Home
       </a>
-      <h2 class="fw-bold">My Profile</h2>
+      <h1 class="page-title">My Profile</h1>
     </div>
-  </div>
 
-  <div class="row">
-    <!-- Sidebar -->
-    <div class="col-lg-3 mb-4 mb-lg-0">
-      <div class="card sticky-top shadow-sm border-0">
-        <div class="card-body text-center">
-          <h5 class="fw-bold">{{ currentUser.name }}</h5>
-          <p class="text-muted small"><i class="bi bi-envelope"></i> {{ currentUser.email }}</p>
-          <p class="text-muted small"><i class="bi bi-telephone"></i> {{ currentUser.phone }}</p>
-          <button class="btn btn-outline-secondary btn-sm mt-3" (click)="activeTab = 'edit'">
-            <i class="bi bi-pencil"></i> Edit Profile
+    <div class="main-layout-profile">
+      <div class="col-left-profile mb-4 mb-lg-0">
+        <div class="profile-card sticky-top-30">
+          <div class="profile-header text-center">
+            <div class="avatar-wrap mx-auto mb-3">
+              <i class="bi bi-person-circle display-4 text-primary-light"></i>
+            </div>
+
+            <h5 class="fw-bold text-dark">{{ currentUser.name }}</h5>
+            <p class="text-muted small mb-1"><i class="bi bi-envelope me-1"></i> {{ currentUser.email }}</p>
+            <p class="text-muted small"><i class="bi bi-telephone me-1"></i> {{ currentUser.phone }}</p>
+          </div>
+
+          <hr class="my-3" />
+
+          <div class="nav-group">
+            <button class="nav-btn" [class.active]="activeTab === 'profile'" (click)="activeTab = 'profile'">
+              <i class="bi bi-person-vcard me-2"></i> Account Details
+            </button>
+
+            <button class="nav-btn" [class.active]="activeTab === 'orders'" (click)="activeTab = 'orders'">
+              <i class="bi bi-bag-check me-2"></i> Orders History
+            </button>
+
+            <button class="nav-btn" [class.active]="activeTab === 'help'" (click)="activeTab = 'help'">
+              <i class="bi bi-question-circle me-2"></i> Help & Support
+            </button>
+          </div>
+
+          <hr class="my-3" />
+
+          <button class="btn-logout" (click)="logout()">
+            <i class="bi bi-box-arrow-right me-2"></i> Logout
           </button>
         </div>
-
-        <hr />
-        <div class="btn-group-vertical w-100 px-3">
-          <button class="btn btn-outline-primary text-start" (click)="activeTab = 'orders'">
-            <i class="bi bi-bag-check me-2"></i> Orders
-          </button>
-          <button class="btn btn-outline-primary text-start" (click)="activeTab = 'help'">
-            <i class="bi bi-question-circle me-2"></i> Help
-          </button>
-        </div>
-
-        <hr />
-        <button class="btn btn-outline-danger w-100" (click)="logout()">
-          <i class="bi bi-box-arrow-right me-2"></i> Logout
-        </button>
       </div>
-    </div>
 
-    <!-- Main Content -->
-    <div class="col-lg-9">
-      <div class="card shadow-sm border-0">
-        <div class="card-body">
+      <div class="col-right-profile">
+        <div class="content-card">
           <ng-container [ngSwitch]="activeTab">
-            <!-- Orders Tab -->
-            <div *ngSwitchCase="'orders'">
-              <h4 class="mb-4">🧾 Your Order History</h4>
 
-              <div *ngIf="orders.length === 0" class="text-muted">
-                You haven’t placed any orders yet.
+            <div *ngSwitchCase="'profile'">
+              <h4 class="card-title-lg mb-4"><i class="bi bi-info-circle me-2"></i> Account Details</h4>
+              <div class="detail-group">
+                <label class="detail-label">Name:</label>
+                <p class="detail-value">{{ currentUser.name }}</p>
+              </div>
+              <div class="detail-group">
+                <label class="detail-label">Email:</label>
+                <p class="detail-value">{{ currentUser.email }}</p>
+              </div>
+              <div class="detail-group mb-4">
+                <label class="detail-label">Phone:</label>
+                <p class="detail-value">{{ currentUser.phone }}</p>
               </div>
 
-              <div *ngFor="let order of orders" class="card mb-4 shadow-sm">
-                <div class="card-body">
-                  <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h5 class="fw-bold">{{ order.restaurantName }}</h5>
-                        <span class="badge" [ngClass]="{
-                            'bg-warning': order.status === 'placed',
-                            'bg-primary': order.status === 'out for delivery',
-                            'bg-success': order.status === 'delivered'
-                          }">
-                          {{ order.status }}
-                        </span>
-                  </div>
+              <button class="btn-primary-main" (click)="activeTab = 'edit'">
+                <i class="bi bi-pencil me-2"></i> Update Profile
+              </button>
+            </div>
 
-                  <p class="text-muted mb-1">
-                    <i class="bi bi-receipt"></i> Order #{{ order.orderID }} | {{ order.orderDate |date:'EEE, MMM d,
-                    h:mm a'}}
-                  </p>
 
-                  <div *ngFor="let item of order.items" class="d-flex align-items-center mb-2">
-                    <img [src]="  item.image_url" alt="{{ item.name }}" class="order-item-img me-3" />
-                    <div>
+            <div *ngSwitchCase="'orders'">
+              <h4 class="card-title-lg mb-4"><i class="bi bi-bag-check me-2"></i> Your Order History</h4>
+
+              <div *ngIf="orders.length === 0" class="text-muted text-center py-5">
+                <i class="bi bi-cup-hot display-4 d-block mb-3"></i>
+                You haven’t placed any orders yet. Start exploring the menu!
+              </div>
+
+              <div *ngFor="let order of orders" class="order-item-card mb-4">
+                <div class="order-header">
+                  <h5 class="order-restaurant-name">{{ order.restaurantName }}</h5>
+                  <span class="status-badge" [ngClass]="{
+                                        'status-warning': order.status === 'placed' || order.status === 'Placed',
+                                        'status-primary': order.status === 'out for delivery' || order.status === 'Out For Delivery',
+                                        'status-success': order.status === 'delivered' || order.status === 'Delivered',
+                                        'status-danger': order.status === 'cancelled' || order.status === 'Cancelled'
+                                    }">
+                    {{ order.status | titlecase }}
+                  </span>
+                </div>
+
+                <p class="order-id-date">
+                  <i class="bi bi-receipt me-1"></i> Order #{{ order.orderID }} | {{ order.orderDate |date:'MMM d, h:mm
+                  a'}}
+                </p>
+
+                <div class="order-items-list">
+                  <div *ngFor="let item of order.items" class="order-food-item">
+                    <img [src]="item.image_url" alt="{{ item.name }}" class="order-item-img me-3" />
+                    <div class="item-details-flex">
                       <div class="fw-bold">{{ item.name }}</div>
-                      <div class="text-muted">Quantity: {{ item.quantity }}</div>
-                      <div class="text-muted">Price: ₹{{ item.price }}</div>
+                      <div class="text-muted small">Qty: {{ item.quantity }} x ₹{{ item.price | number:'1.2-2' }}</div>
                     </div>
                   </div>
+                </div>
 
 
-
-
-                  <div class="d-flex justify-content-between align-items-center mt-3">
-                    <strong>Total Paid: ₹{{ order.totalAmount }}</strong>
+                <div class="order-footer">
+                  <div class="total-line-order">
+                    <strong class="total-label-order">Total Paid:</strong>
+                    <strong class="total-value-order">₹{{ order.totalAmount | number:'1.2-2' }}</strong>
                   </div>
                 </div>
               </div>
             </div>
 
 
-
-            <!-- Edit Profile Tab -->
             <div *ngSwitchCase="'edit'">
-              <h4 class="mb-4">✏️ Edit Your Profile</h4>
+              <h4 class="card-title-lg mb-4"><i class="bi bi-pencil-square me-2"></i> Update Profile</h4>
               <form #editForm="ngForm" (ngSubmit)="onUpdateCustomer()">
-                <div class="mb-3">
-                  <label for="name" class="form-label">Name</label>
-                  <input type="text" id="name" class="form-control" [(ngModel)]="currentUser.name" name="name"
-                    required />
+
+                <div class="form-row">
+                  <div class="form-group-half">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" class="form-input" [(ngModel)]="currentUser.name" name="name"
+                      required />
+                  </div>
+                  <div class="form-group-half">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" class="form-input" [(ngModel)]="currentUser.email" name="email"
+                      required />
+                  </div>
                 </div>
 
-                <div class="mb-3">
-                  <label for="email" class="form-label">Email</label>
-                  <input type="email" id="email" class="form-control" [(ngModel)]="currentUser.email" name="email"
-                    required />
+                <div class="form-row">
+                  <div class="form-group-half">
+                    <label for="phone" class="form-label">Phone</label>
+                    <input type="text" id="phone" class="form-input" [(ngModel)]="currentUser.phone" name="phone"
+                      required />
+                  </div>
+                  <div class="form-group-half">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" class="form-input" [(ngModel)]="currentUser.password"
+                      name="password" required />
+                  </div>
                 </div>
 
-                <div class="mb-3">
-                  <label for="phone" class="form-label">Phone</label>
-                  <input type="text" id="phone" class="form-control" [(ngModel)]="currentUser.phone" name="phone"
-                    required />
-                </div>
-
-                <div class="mb-3">
-                  <label for="password" class="form-label">Password</label>
-                  <input type="password" id="password" class="form-control" [(ngModel)]="currentUser.password"
-                    name="password" required />
-                </div>
-
-                <button type="submit" class="btn btn-primary">Update Profile</button>
+                <button type="submit" class="btn-primary-main mt-3" [disabled]="editForm.invalid">
+                  <i class="bi bi-check-circle me-2"></i> Save Changes
+                </button>
               </form>
             </div>
 
-            <!-- Help Tab -->
+
             <div *ngSwitchCase="'help'">
-              <h4 class="mb-4">🧠 Frequently Asked Questions</h4>
-              <div class="accordion" id="faqAccordion">
-                <div class="accordion-item mb-3" *ngFor="let faq of faqs; let i = index">
+              <h4 class="card-title-lg mb-4"><i class="bi bi-headset me-2"></i> Help & Support (FAQ)</h4>
+              <div class="accordion accordion-flush" id="faqAccordion">
+                <div class="accordion-item mb-3 profile-accordion-item" *ngFor="let faq of faqs; let i = index">
                   <h2 class="accordion-header" [id]="'heading' + i">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                      [attr.data-bs-target]="'#collapse' + i" aria-expanded="false"
+                    <button class="accordion-button collapsed profile-accordion-btn" type="button"
+                      data-bs-toggle="collapse" [attr.data-bs-target]="'#collapse' + i" aria-expanded="false"
                       [attr.aria-controls]="'collapse' + i">
-                      <i [class]="faq.icon + ' me-2 text-primary'"></i> {{ faq.question }}
+                      <i [class]="faq.icon + ' me-2 text-primary-main'"></i> {{ faq.question }}
                     </button>
                   </h2>
                   <div [id]="'collapse' + i" class="accordion-collapse collapse" [attr.aria-labelledby]="'heading' + i"
                     data-bs-parent="#faqAccordion">
-                    <div class="accordion-body">{{ faq.answer }}</div>
+                    <div class="accordion-body profile-accordion-body">{{ faq.answer }}</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Default Fallback -->
-            <div *ngSwitchDefault>
-              <h4>Welcome, {{ currentUser.name }}!</h4>
-              <p>Customer Id: {{ currentUser.userID }}</p>
-              <p>Email: {{ currentUser.email }}</p>
-              <p>Phone: {{ currentUser.phone }}</p>
-              <p>Select a tab to view more details.</p>
-            </div>
           </ng-container>
         </div>
       </div>

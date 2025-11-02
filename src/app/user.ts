@@ -1,9 +1,3 @@
-export interface Address {
-  type: string;
-  fullAddress: string;
-  isDefault?: boolean;
-}
-
 export interface User {
   id?: number;
   name: string;
@@ -11,5 +5,4 @@ export interface User {
   phone: string;
   password: string;
   termsAccepted: boolean;
-  address: Address[]
 }

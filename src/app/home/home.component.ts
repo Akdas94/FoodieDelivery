@@ -27,44 +27,33 @@ export class HomeComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.restaurantService.getRestaurants().subscribe((data) => { // Fetch restaurants
-      this.restaurants = data; // Store the fetched restaurants
+    // 1. Fetch all restaurants
+    this.restaurantService.getRestaurants().subscribe((data) => {
+      this.restaurants = data;
     });
 
-    // Load latest order for current user
+    // 2. Handle Snackbar for latest order status
     const userID = this.auth.getUserId();
+    // Check if the 'newOrderPlaced' flag is set (usually set after checkout)
     const orderPlacedFlag = localStorage.getItem('newOrderPlaced');
+
     if (orderPlacedFlag === 'true') {
       this.orderService.getOrdersByUser(userID).subscribe((orders) => {
         if (orders.length > 0) {
+          // Find the latest order by date for status tracking
           this.latestOrder = orders.sort(
             (a, b) =>
               new Date(b.orderDate).getTime() - new Date(a.orderDate).getTime()
           )[0];
 
-          if (this.latestOrder.status == 'placed') {
+          if (this.latestOrder) {
+            // Show snackbar for any status of the latest order
             this.showSnackbar = true;
-            setTimeout(() => (this.showSnackbar = false), 6000);
+            // Clear the flag so the snackbar doesn't reappear on every home visit
             localStorage.removeItem('newOrderPlaced');
-            // auto-hide
-          }
 
-          if (this.latestOrder.status == 'preparing') {
-            this.showSnackbar = true;
+            // Auto-hide the snackbar after 6 seconds
             setTimeout(() => (this.showSnackbar = false), 6000);
-            // auto-hide
-          }
-
-          if (this.latestOrder.status == 'out for delivery') {
-            this.showSnackbar = true;
-            setTimeout(() => (this.showSnackbar = false), 6000);
-            // auto-hide
-          }
-
-          if (this.latestOrder.status == 'delivered') {
-            this.showSnackbar = true;
-            setTimeout(() => (this.showSnackbar = false), 6000);
-            // auto-hide
           }
         }
       });

@@ -1,19 +1,145 @@
-.card-img-top {
-    height: 200px;
-    object-fit: cover;
+/* Variables for consistency */
+:root {
+    --primary-orange: #f97316;
+    --dark-text: #212529;
+    --muted-text: #71717a;
+    --light-bg: #f5f5f5;
+    --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
+/* --- Hero Section Styling --- */
+.restaurant-hero {
+    background: linear-gradient(135deg, var(--primary-orange) 0%, #e06d15 100%);
+    color: white;
+    padding: 60px 0;
+    margin-bottom: 2rem;
+}
+
+.restaurant-hero h1, .restaurant-hero p {
+    /* Increased shadow for better visibility against the light background */
+    text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); 
+}
+
+/* --- Section Title --- */
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    border-bottom: 3px solid var(--primary-orange);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* --- Grid Layout (Modern Responsive Design) --- */
+.restaurant-grid {
+    display: grid;
+    /* Default: 1 column on mobile */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; /* Space between cards */
+    padding-bottom: 3rem;
+}
+
+/* --- Card Link and Wrapper --- */
 .card-link {
     text-decoration: none;
     color: inherit;
+    display: block; /* Makes the entire link block-level */
+    height: 100%;
 }
 
-.card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* --- Restaurant Card Styles --- */
+.restaurant-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 3px 8px var(--shadow-color);
+    border: 1px solid #e0e0e0;
 }
 
-.card:hover {
-    transform: translateY(-8px) scale(1.03);
-    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+.restaurant-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
     cursor: pointer;
+}
+
+/* --- Image and Badge --- */
+.card-image-container {
+    position: relative;
+    height: 180px; /* Consistent image height */
+    overflow: hidden;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease-in-out;
+}
+
+.restaurant-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.delivery-badge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-orange);
+    color: white;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-top-right-radius: 8px;
+    z-index: 5;
+}
+
+/* --- Card Body --- */
+.card-body {
+    padding: 1rem 1.25rem;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 0.25rem;
+}
+
+.cuisine-type {
+    font-size: 0.9rem;
+    color: var(--muted-text);
+    margin-bottom: 1rem;
+}
+
+/* --- Rating and Price Details --- */
+.card-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--light-bg);
+}
+
+.rating-badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: #4caf50; /* Green for good rating */
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.rating-badge i {
+    font-size: 0.9rem;
+    margin-right: 4px;
+    color: #ffeb3b; /* Yellow star */
+}
+
+.cost-for-two {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-orange);
 }

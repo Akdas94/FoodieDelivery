@@ -1,253 +1,178 @@
-<!--navbar-->
 <app-navbar></app-navbar>
 
-<!-- body of the checkout component -->
-<div class="min-h-screen gradient-subtle">
-    <div class="container-fluid py-4 main-content-container">
-        <div class="row gx-4">
-            <div class="max-w-6xl mx-auto">
-                <div class="checkout-header">
-                    <a routerLink="/cart" class="back-link">
-                        <i class="bi bi-arrow-left"></i> &nbsp; Back to Cart
-                    </a>
-                    <h1 class="checkout-title">Checkout</h1>
-                </div>
+<div class="page-wrap bg-subtle">
+    <div class="container-main">
+        <div class="col-main">
+            <div class="checkout-header">
+                <a routerLink="/cart" class="back-link">
+                    <i class="bi bi-arrow-left"></i> &nbsp; Back to Cart
+                </a>
+                <h1 class="page-title">Checkout</h1>
             </div>
 
-            <!-- Left Section: Address and Payment Method -->
-            <div class="col-lg-8 left-section mb-4">
-                <div class="card shadow-sm mb-2">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center">
+            <div class="main-layout">
+                <div class="col-left">
+                    <div class="checkout-card">
+                        <h2 class="card-title-lg">Billing and Delivery Address</h2>
 
-                            <!-- Address Section -->
-                            <div>
-                                <h5 class="card-title mb-1 fs-4 fw-bold">
-                                    <i class="bi bi-geo-alt icon-primary"></i> Delivery Address
-                                </h5>
-                                <div class="card-body">
-                                    <div class="address-container">
-                                        <div *ngFor="let address of customerAddresses"
-                                            class="border rounded p-3 addressBox" [ngClass]="{
-                                                'border-primary bg-light': selectedAddress === address,
-                                                'border': selectedAddress !== address
-                                            }" (click)="selectAddress(address)">
-                                            <div class="d-flex align-items-start gap-3">
-                                                <input type="radio" name="address" [value]="address.fullAddress"
-                                                    [checked]="selectedAddress === address" class="mt-2" />
-                                                <div class="flex-grow-1">
-                                                    <div class="d-flex align-items-center gap-2 mb-1">
-                                                        <strong>{{ address.type }}</strong>
-                                                        <span *ngIf="address.isDefault"
-                                                            class="badge bg-warning text-light text-xs">Default</span>
-                                                    </div>
-                                                    <p class="text-muted small">{{ address.fullAddress }}</p>
-                                                </div>
-                                                <button class="btn btn-outline outline btn-sm"
-                                                    (click)="editAddress(address); $event.stopPropagation()">
-                                                    <i class="bi bi-pencil"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <button class="btn btn-outline-primary w-100 mt-4 outline shadow-sm"
-                                        (click)="showAddressForm = !showAddressForm; editingAddress = null">
-                                        <i class="bi bi-plus me-2"></i> Add New Address
-                                    </button>
-
-                                    <div class="card mt-4 border border-dashed" *ngIf="showAddressForm">
-                                        <div class="card-body p-3 shadow-sm">
-                                            <form (ngSubmit)="saveNewAddress()">
-                                                <div class="d-flex flex-column gap-3">
-                                                    <input type="text" class="form-control" name="addressType"
-                                                        placeholder="Address Type (Home, Office, etc.)"
-                                                        [(ngModel)]="newAddress.type" required />
-                                                    <input type="text" class="form-control" name="fullAddress"
-                                                        placeholder="Complete Address"
-                                                        [(ngModel)]="newAddress.fullAddress" required />
-                                                    <div class="d-flex gap-2">
-                                                        <button type="button"
-                                                            class="btn btn-outline-secondary btn-sm outline"
-                                                            (click)="showAddressForm = false">Cancel</button>
-                                                        <button type="submit" class="btn btn-warning btn-sm"
-                                                            [disabled]="!newAddress.type || !newAddress.fullAddress">Save
-                                                            Address</button>
-                                                    </div>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                    <div class="card mt-4 border border-dashed" *ngIf="editingAddress">
-                                        <div class="card-body p-3 shadow-sm">
-                                            <form (ngSubmit)="saveEditedAddress()">
-                                                <div class="d-flex flex-column gap-3">
-                                                    <input type="text" class="form-control " name="editAddressType"
-                                                        placeholder="Address Type" [(ngModel)]="editingAddress.type"
-                                                        required />
-                                                    <input type="text" class="form-control" name="editFullAddress"
-                                                        placeholder="Complete Address"
-                                                        [(ngModel)]="editingAddress.fullAddress" required />
-                                                    <div class="d-flex gap-2">
-                                                        <button type="button"
-                                                            class="btn btn-outline-secondary btn-sm outline"
-                                                            (click)="cancelEdit()">Cancel</button>
-                                                        <button type="submit" class="btn btn-warning btn-sm"
-                                                            [disabled]="!editingAddress.type || !editingAddress.fullAddress">Save
-                                                            Changes</button>
-                                                    </div>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
+                        <form [formGroup]="billingAddressForm">
+                            <div class="form-row">
+                                <div class="form-group-half">
+                                    <label for="firstName" class="form-label">First name</label>
+                                    <input id="firstName" type="text" formControlName="firstName" class="form-input"
+                                        [class.is-invalid]="billingAddressForm.get('firstName')?.invalid && billingAddressForm.get('firstName')?.touched">
+                                    <div *ngIf="billingAddressForm.get('firstName')?.hasError('required') && billingAddressForm.get('firstName')?.touched"
+                                        class="form-feedback">First name is required.</div>
+                                </div>
+                                <div class="form-group-half">
+                                    <label for="lastName" class="form-label">Last name</label>
+                                    <input id="lastName" type="text" formControlName="lastName" class="form-input"
+                                        [class.is-invalid]="billingAddressForm.get('lastName')?.invalid && billingAddressForm.get('lastName')?.touched">
+                                    <div *ngIf="billingAddressForm.get('lastName')?.hasError('required') && billingAddressForm.get('lastName')?.touched"
+                                        class="form-feedback">Last name is required.</div>
                                 </div>
                             </div>
-                        </div>
+
+                            <div class="form-row">
+                                <div class="form-group-half">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input id="email" type="email" formControlName="email" class="form-input"
+                                        [class.is-invalid]="billingAddressForm.get('email')?.invalid && billingAddressForm.get('email')?.touched">
+                                    <div *ngIf="billingAddressForm.get('email')?.hasError('required') && billingAddressForm.get('email')?.touched"
+                                        class="form-feedback">Email is required.</div>
+                                    <div *ngIf="billingAddressForm.get('email')?.hasError('email') && billingAddressForm.get('email')?.touched"
+                                        class="form-feedback">Enter a valid email address.</div>
+                                </div>
+                                <div class="form-group-half">
+                                    <label for="phoneNumber" class="form-label">Phone Number</label>
+                                    <input id="phoneNumber" type="tel" formControlName="phoneNumber" class="form-input"
+                                        [class.is-invalid]="billingAddressForm.get('phoneNumber')?.invalid && billingAddressForm.get('phoneNumber')?.touched">
+                                    <div *ngIf="billingAddressForm.get('phoneNumber')?.hasError('required') && billingAddressForm.get('phoneNumber')?.touched"
+                                        class="form-feedback">Phone number is required.</div>
+                                    <div *ngIf="billingAddressForm.get('phoneNumber')?.hasError('pattern') && billingAddressForm.get('phoneNumber')?.touched"
+                                        class="form-feedback">Enter a 10-digit number.</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group-full">
+                                <label for="address" class="form-label">Address Details</label>
+                                <input id="address" type="text" formControlName="address" class="form-input" placeholder="Enter your full address"
+                                    [class.is-invalid]="billingAddressForm.get('address')?.invalid && billingAddressForm.get('address')?.touched">
+                                <div *ngIf="billingAddressForm.get('address')?.hasError('required') && billingAddressForm.get('address')?.touched"
+                                    class="form-feedback">Street Address is required.</div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group-third">
+                                    <label for="state" class="form-label">State</label>
+                                    <select id="state" formControlName="state" class="form-input form-select-styled"
+                                        [class.is-invalid]="billingAddressForm.get('state')?.invalid && billingAddressForm.get('state')?.touched">
+                                        <option value="">Choose...</option>
+                                        <option value="AN">Andaman and Nicobar Islands</option>
+                                        <option value="AP">Andhra Pradesh</option>
+                                        <option value="AR">Arunachal Pradesh</option>
+                                        <option value="AS">Assam</option>
+                                        <option value="BR">Bihar</option>
+                                        <option value="CH">Chandigarh</option>
+                                        <option value="CT">Chhattisgarh</option>
+                                        <option value="DN">Dadra and Nagar Haveli and Daman and Diu</option>
+                                        <option value="DL">Delhi</option>
+                                        <option value="GA">Goa</option>
+                                        <option value="GJ">Gujarat</option>
+                                        <option value="HR">Haryana</option>
+                                        <option value="HP">Himachal Pradesh</option>
+                                        <option value="JK">Jammu and Kashmir</option>
+                                        <option value="JH">Jharkhand</option>
+                                        <option value="KA">Karnataka</option>
+                                        <option value="KL">Kerala</option>
+                                        <option value="LA">Ladakh</option>
+                                        <option value="LD">Lakshadweep</option>
+                                        <option value="MP">Madhya Pradesh</option>
+                                        <option value="MH">Maharashtra</option>
+                                        <option value="MN">Manipur</option>
+                                        <option value="ML">Meghalaya</option>
+                                        <option value="MZ">Mizoram</option>
+                                        <option value="NL">Nagaland</option>
+                                        <option value="OD">Odisha</option>
+                                        <option value="PY">Puducherry</option>
+                                        <option value="PB">Punjab</option>
+                                        <option value="RJ">Rajasthan</option>
+                                        <option value="SK">Sikkim</option>
+                                        <option value="TN">Tamil Nadu</option>
+                                        <option value="TS">Telangana</option>
+                                        <option value="TR">Tripura</option>
+                                        <option value="UP">Uttar Pradesh</option>
+                                        <option value="UK">Uttarakhand</option>
+                                        <option value="WB">West Bengal</option>
+                                    </select>
+                                    <div *ngIf="billingAddressForm.get('state')?.hasError('required') && billingAddressForm.get('state')?.touched"
+                                        class="form-feedback">State is required.</div>
+                                </div>
+                                <div class="form-group-third">
+                                    <label for="city" class="form-label">City</label>
+                                    <input id="city" type="text" formControlName="city" class="form-input"
+                                        [class.is-invalid]="billingAddressForm.get('city')?.invalid && billingAddressForm.get('city')?.touched">
+                                    <div *ngIf="billingAddressForm.get('city')?.hasError('required') && billingAddressForm.get('city')?.touched"
+                                        class="form-feedback">City is required.</div>
+                                </div>
+                                <div class="form-group-third">
+                                    <label for="zip" class="form-label">Zip</label>
+                                    <input id="zip" type="text" formControlName="zip" class="form-input"
+                                        [class.is-invalid]="billingAddressForm.get('zip')?.invalid && billingAddressForm.get('zip')?.touched">
+                                    <div *ngIf="billingAddressForm.get('zip')?.hasError('required') && billingAddressForm.get('zip')?.touched"
+                                        class="form-feedback">Zip is required.</div>
+                                    <div *ngIf="billingAddressForm.get('zip')?.hasError('pattern') && billingAddressForm.get('zip')?.touched"
+                                        class="form-feedback">Enter a valid zip code.</div>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
 
-                <!-- Payment Method Section -->
-                <div class="col left-section mb-4">
-                    <div class="card shadow-sm mb-4">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <h5 class="card-title mb-1 fs-4 fw-bold">
-                                        <i class="bi bi-credit-card icon-primary"></i> Payment Method
-                                    </h5>
-                                    <div class="d-flex align-items-start gap-3">
-                                        <div class="card-body">
-                                            <div class="payment-container">
-                                                <div *ngFor="let option of paymentOptions"
-                                                    class="border rounded-xl p-2 cursor-pointer transition-all duration-300 ease-in-out"
-                                                    [ngClass]="{
-                                                        'border-blue-500 bg-blue-50/50 shadow-md': selectedPaymentMethod === option.id,
-                                                        'border-gray-200': selectedPaymentMethod !== option.id
-                                                    }" (click)="selectedPaymentMethod = option.id">
-                                                    <div class="d-flex align-items-start gap-3 ">
-                                                        <input type="radio" name="paymentOptions" [value]="option.id"
-                                                            [checked]="selectedPaymentMethod === option.id"
-                                                            class="mt-3" />
-                                                        <div class="flex-grow-1">
-                                                            <div class="d-flex align-items-center gap-3 mb-1 mt-2">
-                                                                <i class="{{option.class}}"></i>
-                                                                <strong>{{ option.type }}</strong>
-                                                            </div>
-                                                            <p class="text-muted small">{{ option.comment }}</p>
-                                                        </div>
-                                                    </div>
+                <div class="col-right">
+                    <div class="summary-card sticky-top-30">
+                        <div class="summary-header">
+                            <h5 class="summary-title"><i class="bi bi-bag"></i> Order Summary</h5>                        
+                        </div>
 
-                                                    <div *ngIf="selectedPaymentMethod === option.id">
-                                                        <form novalidate>
-                                                            <div *ngIf="option.id === 1"
-                                                                class=" p-3 card bg-gray-100/50 shadow-sm rounded-lg space-y-3">
-                                                                <h6 class="font-semibold text-gray-700">Enter your Card
-                                                                    Details:</h6>
-                                                                <input type="text" placeholder="Card Number"
-                                                                    class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-light"
-                                                                    required />
-                                                                <div class="flex gap-3">
-                                                                    <input type="text" placeholder="MM/YY"
-                                                                        class="w-1/2 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-light"
-                                                                        required /> &nbsp;&nbsp;&nbsp;
-                                                                    <input type="text" placeholder="CVV"
-                                                                        class="w-1/2 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-light"
-                                                                        required />
-                                                                </div>
-                                                                <input type="text" placeholder="Cardholder Name"
-                                                                    class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-light"
-                                                                    required />
-                                                            </div>
-
-                                                            <div *ngIf="option.id === 2"
-                                                                class=" p-3 card bg-gray-100/50 shadow-sm rounded-lg space-y-3">
-                                                                <h6 class="font-semibold text-gray-700">Enter your UPI
-                                                                    ID:</h6>
-                                                                <input type="text" placeholder="upi-id@okaxis"
-                                                                    class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-light"
-                                                                    required />
-                                                            </div>
-                                                        </form>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                        <div class="cart-items-list-summary">
+                            <div *ngIf="cartDetails && cartDetails.items.length > 0; else emptyCart">
+                                <div *ngFor="let item of cartDetails.items" class="summary-item-line">
+                                    <span class="item-name-summary">{{ item.name }} (Qty: {{ item.quantity }})</span>
+                                    <span class="item-price-summary">₹{{ item.price * item.quantity | number:'1.2-2' }}</span>
                                 </div>
                             </div>
+                            <ng-template #emptyCart>
+                                <p class="text-muted text-center">Your cart is empty.</p>
+                            </ng-template>
                         </div>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Right Section: Order Summary -->
-            <div class="col-lg-4 right-section">
-                <div class="order-summary-card shadow-sm border border-dashed">
-                    <h5 class="card-title mb-1 fs-4 fw-bold">
-                        <i class="bi bi-receipt-cutoff icon-primary"></i> Order Summary
-                    </h5><br />
-                    <div class="card-body">
-                        <div *ngIf="cartDetails && cartDetails.items.length > 0; else emptyCart">
-                            <div *ngFor="let item of cartDetails.items" class="order-item">
-                                <img [src]="item.image_url" alt="{{ item.name }}" class="item-thumbnail me-3" />
-                                <div class="item-details">
-                                    <span class="item-name">{{ item.name }}</span>
-                                    <span class="item-restaurant">{{ cartDetails.restaurantName }}</span>
-                                </div>
-                                <div class="item-price">
-                                    <span class="item-quantity">×{{ item.quantity }}</span>
-                                    <span class="item-total-price">₹{{ item.price * item.quantity | number:'1.0-0'
-                                        }}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <ng-template #emptyCart>
-                            <p class="text-center">Your cart is empty.</p>
-                        </ng-template>
-                        <div class="express-delivery-card">
-                            <div class="header">
-                                <div class="left-section">
-                                    <i class="bi bi-lightning-charge express-icon"></i>
-                                    <span class="express-text">Express Delivery</span>
-                                </div>
-                                <div class="right-section">
-                                    <span class="new-price">FREE</span>
-                                </div>
-                            </div>
-                            <p class="description">
-                                Get your order in 15-20 minutes
-                            </p>
-                        </div>
                         <div class="charges-summary">
                             <div class="summary-line">
                                 <span class="summary-label">Subtotal</span>
-                                <span class="summary-value">₹{{ cartDetails?.totalAmount | number:'1.0-0' }}</span>
+                                <span class="summary-value">₹{{ cartDetails?.totalAmount | number:'1.2-2' }}</span>
                             </div>
                             <div class="summary-line">
                                 <span class="summary-label">Delivery Fee</span>
-                                <span class="summary-value text-success">FREE</span>
+                                <span class="summary-value-success">₹{{ deliveryFee | number:'1.2-2' }}</span>
                             </div>
                             <div class="summary-line">
-                                <span class="summary-label">GST (18%)</span>
-                                <span class="summary-value">₹{{ (cartDetails?.totalAmount * gstPercentage) |
-                                    number:'1.0-0' }}</span>
+                                <span class="summary-label">GST (5%)</span>
+                                <span class="summary-value">₹{{ (cartDetails?.totalAmount * gstPercentage) | number:'1.2-2' }}</span>
+                            </div>
+                            <div class="total-line">
+                                <span class="total-label">Total (INR)</span>
+                                <span class="total-value">₹{{ totalAmountWithGST | number:'1.2-2' }}</span>
                             </div>
                         </div>
-                        <div class="total-amount">
-                            <span class="total-label">Total</span>
-                            <span class="total-value">₹{{ totalAmountWithGST | number:'1.0-0' }}</span>
-                        </div>
-                        <div class="estimated-delivery">
-                            <i class="bi bi-clock"></i>
-                            <span>Estimated delivery: 25-30 minutes</span>
-                        </div>
-                        <button class="place-order-button" (click)="onPlaceOrder()"
-                            [disabled]="!cartDetails?.items.length || !selectedAddress || !selectedPaymentMethod">
-                            <i class="bi bi-check-circle"></i> Place Order ₹{{ totalAmountWithGST | number:'1.0-0' }}
+
+                        <button class="pay-button" (click)="onPlaceOrder()" [disabled]="billingAddressForm.invalid">
+                            <i class="bi bi-wallet2"></i> Pay Now ₹{{ totalAmountWithGST | number:'1.2-2' }}
                         </button>
-                        <div class="secure-payment-info">
+
+                        <div class="secure-info">
                             <i class="bi bi-lock"></i>
-                            <span>Your payment information is secure and encrypted</span>
+                            <span>Secured by your preferred Payment Gateway</span>
                         </div>
                     </div>
                 </div>
@@ -256,5 +181,4 @@
     </div>
 </div>
 
-<!--footer-->
 <app-footer></app-footer>

@@ -1,92 +1,148 @@
+/* --- Color and Value Definitions (Matching Checkout Theme) --- */
+/* Primary Orange: #f97316 */
+/* Dark Orange: #e06d15 */
+/* Dark Text: #212529 */
+/* Muted Text: #71717a */
+/* Standard Radius: 10px */
+
 .footer-container {
-background-color: #F0F0F5; /* Light gray shade /
-color: #2d3748; / Dark gray text */
-padding-top: 3rem;
-padding-bottom: 3rem;
-font-family: 'Inter', sans-serif;
-border-top-left-radius: 20px;
-border-top-right-radius: 20px;
+    /* Updated Background to use the subtle white/light-gray gradient, ensuring a clean, modern base */
+    background: linear-gradient(180deg, #ffffff, hsl(220 13% 98%));
+    color: #212529; /* Dark text */
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    font-family: 'Inter', sans-serif;
+    border-top-left-radius: 10px; /* Standardized radius */
+    border-top-right-radius: 10px; /* Standardized radius */
+    border-top: 1px solid #e0e0e0; /* Added a subtle top border for separation */
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2); /* Subtle upward shadow */
 }
 
 .footer-wrapper {
-max-width: 1280px;
-margin-left: auto;
-margin-right: auto;
-padding-left: 1rem;
-padding-right: 1rem;
+    max-width: 1200px; /* Matched container-main width */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px; /* Matched container-main padding */
+    padding-right: 15px; /* Matched container-main padding */
 }
 
 .footer-grid {
-display: grid;
-grid-template-columns: 1fr;
-gap: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px; /* Increased gap to match main layout */
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #eee; /* Separator for the main links section */
 }
 
 @media (min-width: 768px) {
-.footer-grid {
-grid-template-columns: repeat(4, 1fr);
-}
-}
-
-.footer-section {
-display: flex;
-flex-direction: column;
-align-items: center;
-text-align: center;
-gap: 1rem;
+    .footer-grid {
+        /* Adjusted grid template to better space 4 columns */
+        grid-template-columns: 1.5fr repeat(3, 1fr);
+        gap: 40px;
+    }
 }
 
-@media (min-width: 768px) {
+/* Base style for all sections - aligned left on desktop */
 .footer-section {
-align-items: flex-start;
-text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Defaulting to left-align for desktop consistency */
+    text-align: left;
+    gap: 0.75rem;
 }
+
+/* Override alignment for mobile devices (centered) */
+@media (max-width: 767px) {
+    .footer-section {
+        align-items: center;
+        text-align: center;
+    }
 }
 
 .footer-logo-container {
-display: flex;
-align-items: center;
-gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
 }
 
 .footer-logo {
-border-radius: 9999px; /* rounded-full /
-box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); / shadow-md */
-height: 100px;
-width: 100px;
+    border-radius: 10px; /* Standardized radius - logo image should now be square/rounded square */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    height: 40px; /* Reduced size for better integration */
+    width: 40px; /* Reduced size for better integration */
+    object-fit: cover;
 }
 
 .footer-logo-text {
-font-size: 1.25rem;
-font-weight: 700;
+    font-size: 1.25rem;
+    font-weight: 800; /* Bolder text */
+    color: #212529;
 }
 
 .footer-copyright {
-font-size: 0.75rem;
-color: #7a7a7a; /* gray-500 */
+    font-size: 0.85rem;
+    color: #71717a; /* Muted text */
+    margin-top: 0.5rem;
 }
 
 .footer-heading {
-font-weight: 600;
-font-size: 1.125rem;
-margin-bottom: 1rem;
-color: #02060CEB; /* Black */
-margin-left: 30px;
+    font-weight: 700;
+    font-size: 1.125rem;
+    margin-bottom: 0.75rem;
+    color: #212529; /* Darker heading text */
+    margin-left: 0; /* Removed unnecessary margin */
 }
 
 .footer-list {
-display: flex;
-flex-direction: column;
-gap: 0.5rem;
-list-style-type: none; /* Removed bullets */
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    list-style-type: none;
+    padding: 0; /* Added padding reset */
+    margin: 0;
 }
 
 .footer-link {
-color: #02060C99; /* Light gray */
-transition-property: color;
-transition-duration: 300ms;
+    font-size: 0.95rem;
+    color: #555; /* A readable, dark gray */
+    text-decoration: none;
+    transition: color 200ms ease;
 }
 
 .footer-link:hover {
-color: #FF5200; /* Dark gray on hover for contrast */
+    color: #f97316; /* Primary Orange on hover */
+    text-decoration: underline;
+}
+
+/* --- Social & Bottom Bar --- */
+.footer-bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    font-size: 0.85rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.social-link {
+    color: #71717a; /* Muted icon color */
+    font-size: 1.5rem;
+    transition: color 200ms ease;
+}
+
+.social-link:hover {
+    color: #f97316; /* Primary Orange on hover */
+}
+
+/* Responsive adjustments for the bottom bar */
+@media (max-width: 767px) {
+    .footer-bottom-bar {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
 }

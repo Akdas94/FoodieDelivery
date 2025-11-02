@@ -1,56 +1,45 @@
-.food-img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 10px;
-    height: 350px;
-
+/* Variables for FoodExpress Theme */
+/* Orange Color: #f97316 */
+/* Dark Orange: #e06d15 */
+:root {
+    --primary-orange: #f97316; /* Tailwind orange-600/700 equivalent */
+    --primary-yellow: #ffe602; /* Used for the hero background */
+    --primary-dark: #212529;
+    --primary-background: #f8f9fa;
+    --card-bg: #ffffff;
 }
 
-.card-img-top {
-    height: 200px;
-    object-fit: cover;
+/* Global Container Spacing */
+.main-page-container {
+    padding: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-.card-link {
-    text-decoration: none;
-    color: inherit;
-}
+/* --- Hero Section Styles --- */
 
-.card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card:hover {
-    transform: translateY(-8px) scale(1.03);
-    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
-    cursor: pointer;
-}
-
-.carousel-size-box {
-    height: 400px;
-    width: 100%;
-    background-color: #ffe602;
+.hero-section {
+    position: relative;
+    overflow: hidden; /* Contains floating icons */
+    padding: 4rem 1rem;
+    margin-bottom: 3rem;
+    background-color: var(--primary-yellow);
+    color: var(--primary-dark);
+    border-radius: 1.5rem; /* Large rounded corners for the banner */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    min-height: 450px;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-
-
-/* main title css  */
-/* Base styles for MainTitle */
 .MainTitle {
     font-weight: bold;
-    color: var(--primary-foreground, #222);
-    /* Fallback if CSS variable isn't set */
+    color: var(--primary-dark);
     margin-bottom: 1.5rem;
-    /* mb-6 */
     animation: fadeIn 1.5s ease-out forwards;
     opacity: 0;
+    z-index: 10;
+    position: relative;
 }
 
 /* Responsive font sizes */
@@ -63,8 +52,8 @@
 
 @media (max-width: 767px) {
     .MainTitle {
-        font-size: 2.25rem;
-        /* text-4xl */
+        font-size: 2.75rem;
+        /* Increased size slightly for mobile impact */
     }
 }
 
@@ -81,12 +70,26 @@
     }
 }
 
+.hero-cta-btn {
+    background-color: #f97316;
+    border-color: #f97316;
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 9999px; /* Pill shape */
+    transition: background-color 0.3s ease;
+    z-index: 10;
+    position: relative;
+}
+
+.hero-cta-btn:hover {
+    background-color: #e06d15; /* Darker orange */
+    border-color: #e06d15;
+}
 
 
-
-
-
-/* animation effect css  */
+/* --- Floating Icons --- */
 
 /* Visibility for large screens */
 .lg-visible {
@@ -102,18 +105,18 @@
 /* Positioning */
 .top-right {
     position: absolute;
-    top: 20rem;
-    /* top-20 */
-    right: 5.5rem;
-    /* right-10 */
+    top: 5rem;
+    /* Adjusted to fit the new hero size */
+    right: 5rem;
+    /* Adjusted to fit the new hero size */
 }
 
 .bottom-left {
     position: absolute;
-    bottom: 20rem;
-    /* bottom-20 */
-    left: 5.5rem;
-    /* left-10 */
+    bottom: 5rem;
+    /* Adjusted to fit the new hero size */
+    left: 5rem;
+    /* Adjusted to fit the new hero size */
 }
 
 /* Floating animation */
@@ -145,17 +148,17 @@
 }
 
 .icon-container.large {
-    width: 5rem;
-    /* w-20 */
-    height: 5rem;
-    /* h-20 */
+    width: 6rem;
+    /* Increased size */
+    height: 6rem;
+    /* Increased size */
 }
 
 .icon-container.medium {
-    width: 4rem;
-    /* w-16 */
-    height: 4rem;
-    /* h-16 */
+    width: 5rem;
+    /* Increased size */
+    height: 5rem;
+    /* Increased size */
 }
 
 /* Icon text styles */
@@ -165,60 +168,149 @@
 }
 
 .icon-container.large .icon-text {
-    font-size: 8.5rem;
-    /* text-4xl */
+    font-size: 3rem;
+    /* Adjusted icon text size */
 }
 
 .icon-container.medium .icon-text {
-    font-size: 8.5rem;
-    /* text-3xl */
+    font-size: 2.5rem;
+    /* Adjusted icon text size */
 }
+
+
+/* --- Card & Carousel Styles --- */
+
+.food-img {
+    width: 100%;
+    height: 350px; /* Fixed height for consistency in carousel */
+    object-fit: cover;
+    border-radius: 0.75rem; /* Slightly smaller border radius for the image */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-img-top {
+    height: 200px; /* Fixed height for restaurant cards */
+    object-fit: cover;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 0.75rem;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25); /* Increased shadow size for "wow" effect */
+    cursor: pointer;
+}
+
+/* Style for Carousel 1 (Large Image Carousel) */
+#foodCarousel1 {
+    background: var(--card-bg); /* White background for clean look */
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 3rem;
+}
+
+/* Style for Carousel Controls */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: var(--primary-orange);
+    border-radius: 50%;
+    padding: 1rem;
+    opacity: 0.8;
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+    opacity: 1;
+}
+
+
+/* Style for Carousel 2 (Grid Carousel) */
+#foodCarousel2 {
+    margin-bottom: 3rem;
+}
+
+#foodCarousel2 .food-img {
+    height: 220px; /* Slightly shorter image for the grid view */
+    box-shadow: none; /* Less emphasis here */
+    border: 1px solid #eee;
+}
+
+/* Restaurant Section Styling */
+.restaurant-section-title {
+    color: var(--primary-orange);
+    font-weight: 800;
+    margin-top: 3rem;
+}
+
+
+/* --- Snackbar (Swiggy Style) --- */
 .swiggy-snackbar {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #ff5722; /* Swiggy orange */
-  color: #fff;
-  padding: 12px 20px;
-  border-radius: 30px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  z-index: 1055;
-  animation: slideUp 0.4s ease-out;
-  max-width: 90%;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ff5722;
+    /* Swiggy orange */
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1055;
+    animation: slideUp 0.4s ease-out;
+    max-width: 90%;
+    min-width: 300px; /* Ensure minimum size */
 }
 
 .snackbar-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 .snackbar-icon {
-  font-size: 1.4rem;
+    font-size: 1.4rem;
 }
 
 .snackbar-text {
-  font-size: 0.95rem;
-  flex-grow: 1;
+    font-size: 0.95rem;
+    flex-grow: 1;
 }
 
 .snackbar-track {
-  background-color: #fff;
-  color: #ff5722;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-weight: 600;
-  cursor: pointer;
+    background-color: #fff;
+    color: #ff5722;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .snackbar-track:hover {
-  background-color: #ffe0d3;
+    background-color: #ffe0d3;
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(30px) translateX(-50%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) translateX(-50%);
+    }
 }

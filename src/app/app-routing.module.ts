@@ -21,6 +21,8 @@ import { AdminFooterComponent } from './admin-footer/admin-footer.component';
 import { AdminOrdersComponent } from './admin-orders/admin-orders.component';
 import { AgentDashboardComponent } from './agent-dashboard/agent-dashboard.component';
 import { AgentDetailsComponent } from './agent-details/agent-details.component';
+import { AboutUsComponent } from './about-us/about-us.component';
+import { HelpPageComponent } from './help-page/help-page.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -34,8 +36,10 @@ const routes: Routes = [
   { path: 'signup', component: SignupComponent },
   { path: 'menu', component: MenuComponent },
   { path: 'checkout', component: CheckoutComponent },
-  { path: 'navbar', component: NavbarComponent},
-  { path: 'footer', component: FooterComponent},
+  { path: 'aboutus', component: AboutUsComponent },
+  { path: 'contactus', component: HelpPageComponent },
+  { path: 'navbar', component: NavbarComponent },
+  { path: 'footer', component: FooterComponent },
 
   //for restaurant
   { path: 'restaurantLogin', component: RestaurantLoginComponent },
@@ -46,12 +50,12 @@ const routes: Routes = [
   //for admin
   { path: 'adminLogin', component: AdminLoginComponent },
   { path: 'adminDashboard', component: AdminDashboardComponent },
-  { path: 'admin-dashboard', component: AdminDashboardComponent},
-  { path: 'add-header', component: AdminHeaderComponent},
-  { path: 'admin-footer', component: AdminFooterComponent},
-  { path: 'admin-orders', component: AdminOrdersComponent},
-  { path: 'agent-dashboard/:id', component: AgentDashboardComponent},
-  { path: 'agent-details', component: AgentDetailsComponent}
+  { path: 'admin-dashboard', component: AdminDashboardComponent },
+  { path: 'add-header', component: AdminHeaderComponent },
+  { path: 'admin-footer', component: AdminFooterComponent },
+  { path: 'admin-orders', component: AdminOrdersComponent },
+  { path: 'agent-dashboard/:id', component: AgentDashboardComponent },
+  { path: 'agent-details', component: AgentDetailsComponent }
 ];
 
 @NgModule({

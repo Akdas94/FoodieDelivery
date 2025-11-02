@@ -4,7 +4,7 @@
     <div class="logo-container">
       <div class="logo-icon">
         <a class="icon-placeholder" [routerLink]="['/home']">
-          <img src="logo.jpg" alt="FoodExpress Logo" class="logo-image"
+          <img src="logo.jpg" alt="FoodExpress Logo" class="logo-image" width="60" height="60"
             style="height: 60px; width: 60px; border-radius: 40px;" />
         </a>
       </div>
@@ -13,17 +13,35 @@
         <p>Delivering Happiness</p>
       </div>
 
-      <!-- Deliver Location -->
-      <div class="location-container">
-        <i class="bi bi-geo-alt"></i>
+      <!-- Deliver Location (Updated for Dropdown) -->
+      <div class="location-container desktop-only-item" (click)="toggleLocationDropdown()">
+        <i class="bi bi-geo-alt location-icon"></i>
         <div class="location-text">
           <p class="deliver-to">Deliver to</p>
-          <p class="current-location">Coimbatore</p>
+          <p class="current-location">{{ currentCity }}</p>
+        </div>
+        <!-- Dropdown Arrow Icon with rotation -->
+        <i class="bi bi-chevron-down location-dropdown-icon"
+          [style.transform]="showLocationDropdown ? 'rotate(180deg)' : 'rotate(0deg)'"></i>
+
+        <!-- Location Dropdown Content -->
+        <div class="location-dropdown" *ngIf="showLocationDropdown">
+          <ul class="list-group">
+            <li
+              *ngFor="let city of majorCities"
+              class="list-group-item"
+              [class.active]="city === currentCity"
+              (click)="$event.stopPropagation(); selectCity(city)"
+            >
+              {{ city }}
+              <i *ngIf="city === currentCity" class="bi bi-check text-primary-main"></i>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <!-- search bar -->
-      <div class="search-bar-container desktop-only position-relative">
+      <!-- Search bar (Corrected class name to desktop-only-item) -->
+      <div class="search-bar-container desktop-only-item position-relative">
         <div class="search-wrapper">
           <i class="bi bi-search search-icon"></i>
           <input
@@ -51,15 +69,15 @@
         </div>
       </div>
 
-      <!-- nav bar -->
-      <div class="nav-links desktop-only">
+      <!-- Nav links (Corrected class name to desktop-only-item) -->
+      <div class="nav-links desktop-only-item">
         <a *ngFor="let link of navLinks" [routerLink]="link.href" routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: true }">
           {{ link.label }}
         </a>
       </div>
 
-      <!-- action buttons -->
+      <!-- Action buttons -->
       <div class="action-buttons">
         <!-- Cart -->
         <a (click)="onCartClick()" class="btn-ghost-icon position-relative">

@@ -7,7 +7,6 @@ import { HomeComponent } from './home/home.component';
 import { RestaurantComponent } from './restaurant/restaurant.component';
 import { ProfileComponent } from './profile/profile.component';
 import { CartComponent } from './cart/cart.component';
-import { CheckoutComponent } from './checkout/checkout.component';
 import { MenuComponent } from './menu/menu.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -27,6 +26,9 @@ import { AgentDashboardComponent } from './agent-dashboard/agent-dashboard.compo
 import { FooterComponent } from './footer/footer.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
+import { CheckoutComponent } from './checkout/checkout.component';
+import { HelpPageComponent } from './help-page/help-page.component';
+import { AboutUsComponent } from './about-us/about-us.component';
 
 
 @NgModule({
@@ -52,7 +54,9 @@ import { AdminLoginComponent } from './admin-login/admin-login.component';
     AgentDashboardComponent,
     FooterComponent,
     NavbarComponent,
-    AdminLoginComponent
+    AdminLoginComponent,
+    HelpPageComponent,
+    AboutUsComponent
 
   ],
   imports: [

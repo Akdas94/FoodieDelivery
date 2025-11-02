@@ -1,0 +1,207 @@
+/* Variables for FoodExpress Theme */
+:root {
+    --primary-orange: #f97316;
+    --primary-dark: #212529;
+    --primary-light-bg: #f9fafb;
+}
+
+/* Overall Page Layout Container */
+.main-content-container {
+    padding: 1rem 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    /* CRITICAL: Ensure content pushes down the viewport */
+    min-height: calc(100vh - 100px); /* Sets minimum height to viewport height minus an estimated header/navbar height */
+}
+
+.about-us-container {
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem 3rem; /* Slightly increased padding for better breathing room */
+    text-align: center;
+    border: 1px solid #e5e7eb;
+}
+
+.about-us-title {
+    font-size: 2.25rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin-bottom: 0.75rem; /* Increased margin */
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.about-us-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-orange);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.about-us-intro {
+    font-size: 1rem;
+    color: #6b7280;
+    margin-bottom: 2.5rem; /* Increased space before the split section */
+    max-width: 50rem;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+/* --- NEW: Flex Container for Photo and Team List --- */
+.team-section-split {
+    display: flex;
+    flex-direction: column; /* Stack on mobile by default */
+    align-items: center; /* Center items when stacked */
+    gap: 2rem; /* Increased gap for better spacing */
+    margin-top: 2rem;
+    /* ADJUSTMENT: Increase max-width to use more page space */
+    max-width: 1100px; 
+    margin-left: auto; /* Center the entire split section on the page */
+    margin-right: auto;
+}
+
+@media (min-width: 992px) { /* On larger screens, put them side-by-side */
+    .team-section-split {
+        flex-direction: row;
+        text-align: left;
+        align-items:center; /* Align to the top when side-by-side */
+    }
+}
+
+/* --- Team Photo Styling (Left Side) --- */
+.team-photo-wrapper {
+    /* ADJUSTMENT: Give the photo more space (e.g., 60% of the container) */
+    flex: 6; 
+    min-width: 300px; 
+    width: 100%; 
+    margin: 0 auto; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 16 / 9; 
+}
+@media (min-width: 992px) {
+    .team-photo-wrapper {
+        margin: 0; 
+        max-width: 65%; /* Explicitly set a max width */
+        height: auto; 
+        align-self: stretch; /* Make this flex item stretch to match the max height of its siblings */
+        aspect-ratio: auto; /* Remove fixed aspect ratio for desktop */
+    }
+}
+
+
+.team-image-split {
+    width: 100%;
+    height: 100%; 
+    border-radius: 0.75rem;
+    object-fit: cover; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); 
+}
+
+/* --- Team Members List Wrapper (Right Side) --- */
+.team-members-list-wrapper {
+    /* ADJUSTMENT: Give the list less space (e.g., 40% of the container) */
+    flex: 4; 
+    width: 100%; 
+    text-align: center; 
+
+}
+@media (min-width: 992px) {
+    .team-members-list-wrapper {
+        /* ADJUSTMENT: Set max width and center the content to push the list to the right */
+        max-width: 35%; /* The remaining space */
+        text-align: center; /* Center aligning the text in the narrow column */
+    }
+}
+
+.team-title-split {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    margin-top: 0;
+}
+
+/* --- Individual Member Card Styling for List View --- */
+.team-members-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; 
+    /* ADJUSTMENT: Reduced max-width to allow more space on the right of the list */
+    max-width: 300px; 
+    margin: 0 auto; 
+}
+@media (min-width: 992px) {
+    .team-members-list-container {
+        /* CRITICAL: Pushes the container to the right edge of its parent wrapper */
+        margin-left: auto;
+        margin-right: 0; 
+    }
+}
+
+
+.team-card.list-item {
+    background-color: var(--primary-light-bg);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem; 
+    text-align: left;
+    border: 1px solid #e0e0e0; 
+    border-left: 5px solid var(--primary-orange); 
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    
+    display: flex;
+    align-items: center;
+}
+
+.team-card.list-item:hover {
+    transform: none;
+    background-color: #f3f4f6;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.member-image-list {
+    width: 3rem; 
+    height: 3rem;
+    min-width: 3rem; 
+    border-radius: 50%;
+    margin-right: 1rem;
+    object-fit: cover;
+    border: 2px solid white;
+    outline: 1px solid var(--primary-orange); 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.member-name-list {
+    font-weight: 600;
+    font-size: 1.1rem; 
+    color: var(--primary-dark);
+    margin-bottom: 0;
+}
+
+/* Cleanup: Ensure no conflicting styles from old structure */
+.team-image-container, 
+.team-members-grid,
+.team-members-grid.five-wide,
+.team-card, 
+.member-image, 
+.member-name, 
+.member-title, 
+.member-bio {
+    display: none !important;
+}
+
+/* Reset specific list item properties to ensure they show up */
+.team-card.list-item {
+    display: flex !important;
+}
+.member-image-list,
+.member-name-list {
+    display: initial !important;
+}

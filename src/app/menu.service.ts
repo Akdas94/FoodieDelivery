@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { MenuItem } from './restaurant-dashboard/restaurantdb';
+import { SearchMenuItem } from './models/searchmenuitem';
 
 // export interface MenuItem {
 //   items: any;
@@ -34,7 +35,7 @@ export class MenuService {
   }
 
   getAllMenuItems(): Observable<MenuItem[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/menus`).pipe(
+    return this.http.get<any[]>(`${this.apiurl}/menus`).pipe(
       map((menus: any[]) => {
         return menus.flatMap(menu =>
           (menu.items || []).map((item: any) => ({
@@ -47,14 +48,22 @@ export class MenuService {
     );
   }
 
-  searchMenuItems(query: string): Observable<MenuItem[]> {
-    return this.getAllMenuItems().pipe(
-      map(items =>
-        items.filter(item =>
-          item.name.toLowerCase().includes(query.toLowerCase())
-        )
-      )
-    );
+  searchMenuItems(query: string): Observable<SearchMenuItem[]> {
+    if (!query.trim()) {
+      return of([]); // Return an empty observable if query is empty
+    }
+    
+    // Set up query parameters to send the search term to Spring
+    let params = new HttpParams().set('query', query);
+    
+    return this.http.get<SearchMenuItem[]>(`${this.apiurl}/menu-items/search`, { params: params })
+      .pipe(
+        catchError(error => {
+          console.error('Menu Search Error:', error);
+          // Return empty array on error, or handle DataNotFoundException from Spring
+          return of([]); 
+        })
+      );
   }
 }
 

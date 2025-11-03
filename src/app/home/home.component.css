@@ -38,7 +38,7 @@
     margin-bottom: 1.5rem;
     animation: fadeIn 1.5s ease-out forwards;
     opacity: 0;
-    z-index: 10;
+    /* z-index: 10; */
     position: relative;
 }
 
@@ -79,7 +79,7 @@
     font-size: 1.1rem;
     border-radius: 9999px; /* Pill shape */
     transition: background-color 0.3s ease;
-    z-index: 10;
+    /* z-index: 10; */
     position: relative;
 }
 

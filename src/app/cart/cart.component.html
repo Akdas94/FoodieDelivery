@@ -17,27 +17,27 @@
         </div>
 
         <div *ngIf="cart && cart.items.length > 0" class="main-layout-cart">
-            
+
             <div class="col-left-cart">
                 <div class="cart-items-scroll">
                     <div *ngFor="let item of cart.items; trackBy: trackByLine" class="cart-item-card">
                         <div class="row g-0 align-items-center">
 
                             <div class="col-md-3 item-image-wrap">
-                                <img [src]=" item.image_url " class="item-img"
-                                    alt="{{ item.name }}" />
+                                <img [src]=" item.image_url " class="item-img" alt="{{ item.name }}" />
                             </div>
 
                             <div class="col-md-9 item-details-wrap">
                                 <div class="card-item-body">
-                                    
+
                                     <div class="item-header-row">
                                         <h5 class="item-name">{{ item.name }}</h5>
                                         <div class="item-total-price">
-                                            ₹{{ item.price * item.quantity | number:'1.2-2' }}
+                                            <small>Item Total : ₹{{ item.price * item.quantity | number:'1.2-2'
+                                                }}</small>
                                         </div>
                                     </div>
-                                    
+
                                     <p class="text-muted item-restaurant-name" *ngIf="cart?.restaurantName">
                                         From: <strong>{{ cart.restaurantName }}</strong>
                                     </p>
@@ -46,10 +46,10 @@
                                         <p class="item-price-info">
                                             <span *ngIf="item.originalPrice && item.originalPrice > item.price"
                                                 class="text-muted text-decoration-line-through me-2">
-                                                ₹{{ item.originalPrice | number:'1.2-2' }}
+                                                Item Price : ₹{{ item.originalPrice | number:'1.2-2' }}
                                             </span>
                                             <span class="item-current-price">
-                                                ₹{{ item.price | number:'1.2-2' }}
+                                                Item Price : ₹{{ item.price | number:'1.2-2' }}
                                             </span>
                                         </p>
 
@@ -79,13 +79,13 @@
 
             <div class="col-right-cart">
                 <div class="cart-summary-card sticky-top-30">
-                    
+
                     <div class="summary-header-cart">
                         <h5 class="summary-title-cart"><i class="bi bi-cart"></i> Your Cart</h5>
                     </div>
 
                     <div class="charges-summary">
-                        
+
                         <div class="summary-line">
                             <span class="summary-label">Subtotal</span>
                             <span class="summary-value">₹{{ getSubtotal() | number:'1.2-2' }}</span>
@@ -122,7 +122,7 @@
                     <a class="btn-add-more" routerLink="/restaurant">
                         <i class="bi bi-plus-circle"></i> Want to add more items?
                     </a>
-                                        
+
                     <button class="btn-clear-cart" (click)="clear()">
                         <i class="bi bi-x-circle"></i> Clear Cart
                     </button>

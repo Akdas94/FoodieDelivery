@@ -125,7 +125,7 @@ import { UserCart, Cartitem } from './models/cart.model';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
-  private apiUrl = 'http://localhost:8080/api/auth/carts';
+  private apiUrl = 'http://localhost:8082/api/auth/carts';
   private cartSubject = new BehaviorSubject<UserCart | null>(null);
   public cart$ = this.cartSubject.asObservable();
 

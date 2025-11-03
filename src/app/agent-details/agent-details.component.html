@@ -5,7 +5,7 @@
 
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
         <div class="col" *ngFor="let agent of agents">
-            <div class="card profile-card h-100 shadow-sm border-0" (click)="viewAgent(agent.agentID)"
+            <div class="card profile-card h-100 shadow-sm border-0" (click)="viewAgent(agent.id)"
                 style="cursor: pointer;">
                 <div class="card-body text-center">
                     <!-- 🧑 Avatar -->
@@ -17,12 +17,12 @@
                     <p class="text-muted">{{ agent.agentID }}</p>
                     <p><strong>Phone : </strong> {{ agent.phone || '—' }}</p>
 
-                    <!-- 🔄 Status Badge -->
+                    <!-- 🔄 Status Badge (FIXED: Added .toLowerCase() for case-insensitive matching) -->
                     <p>
                         <strong>Status : </strong>
                         <span class="badge" [ngClass]="{
-                            'bg-success': agent.status === 'available',
-                            'bg-danger': agent.status === 'busy'
+                            'bg-info': agent.status.toLowerCase() === 'available',
+                            'bg-danger': agent.status.toLowerCase() === 'busy'
                         }">{{ agent.status }}</span>
                     </p>
                     <hr>

@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { RestaurantService } from './restaurant.service';
-import { Restaurant } from '../restaurant-dashboard/restaurantdb';
+// import { Restaurant } from '../restaurant-dashboard/restaurantdb';
+import { restaurantUsers } from '../restaurantUsers';
 
 @Component({
   selector: 'app-restaurant',
@@ -27,10 +28,11 @@ export class RestaurantComponent implements OnInit {
   }
 
   // ✅ Added logic to fetch menu items when a restaurant is clicked
-  onRestaurantClick(restaurant: Restaurant): void {
+  onRestaurantClick(restaurant: restaurantUsers): void {
     this.selectedRestaurantName = restaurant.name; // Store selected restaurant name
     this.restaurantService.getMenuItemsByRestaurantId(restaurant.id).subscribe(menu => { // Fetch menu items
       this.selectedMenuItems = menu;   // Store fetched menu items
     });
   }
 }
+

@@ -65,7 +65,8 @@ export class RestaurantLoginComponent implements OnInit {
       if(restaurant.email === email && restaurant.password === password){
         matchedRestUser = true;
         if(restaurant.id)
-        localStorage.setItem('restaurantId', restaurant.id?.toString());
+        localStorage.setItem('restaurantId', restaurant.id?.toString())
+        localStorage.setItem('restaurantName', restaurant.name?.toString());
       }
 
       if (matchedRestUser) {

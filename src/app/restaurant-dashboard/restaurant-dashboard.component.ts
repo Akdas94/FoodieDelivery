@@ -34,6 +34,7 @@ export class RestaurantDashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.restaurantId = Number(localStorage.getItem('restaurantId'));
+    this.restaurantName = String(localStorage.getItem('restaurantName'));
     this.loadMenuItems();
   }
 

@@ -15,7 +15,7 @@ export class AdminLoginComponent implements OnInit {
   restLoginForm!: FormGroup;
   message = '';
 
-  redirectUrl: string = '/adminDashboard';
+  redirectUrl: string = '/admin-dashboard';
 
   constructor(
     private fb: FormBuilder,
@@ -47,7 +47,7 @@ export class AdminLoginComponent implements OnInit {
     }
 
     this.route.queryParams.subscribe(params => {
-      this.redirectUrl = '/adminDashboard';
+      this.redirectUrl = '/admin-dashboard';
     });
   }
   onLoginSuccess(): void {

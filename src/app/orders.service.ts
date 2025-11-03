@@ -10,7 +10,7 @@ import { User } from './user';
 })
 export class OrderService {
 
-  private apiBaseUrl = 'http://localhost:8080/api/auth';
+  private apiBaseUrl = 'http://localhost:8082/api/auth';
 
   constructor(private http: HttpClient) { }
 

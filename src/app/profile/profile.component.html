@@ -84,9 +84,9 @@
                 <div class="order-header">
                   <h5 class="order-restaurant-name">{{ order.restaurantName }}</h5>
                   <span class="status-badge" [ngClass]="{
-                                        'status-warning': order.status === 'placed' || order.status === 'Placed',
-                                        'status-primary': order.status === 'out for delivery' || order.status === 'Out For Delivery',
-                                        'status-success': order.status === 'delivered' || order.status === 'Delivered',
+                                        'status-warning': order.status === 'placed' || order.status === 'Placed' || order.status === 'PLACED',
+                                        'status-primary': order.status === 'out for delivery' || order.status === 'Out For Delivery' || order.status === 'OUT FOR DELIVERY',
+                                        'status-success': order.status === 'delivered' || order.status === 'Delivered' || order.status === 'DELIVERED',
                                         'status-danger': order.status === 'cancelled' || order.status === 'Cancelled'
                                     }">
                     {{ order.status | titlecase }}
@@ -94,7 +94,7 @@
                 </div>
 
                 <p class="order-id-date">
-                  <i class="bi bi-receipt me-1"></i> Order #{{ order.orderID }} | {{ order.orderDate |date:'MMM d, h:mm
+                  <i class="bi bi-receipt me-1"></i>#{{ order.razorpayOrderId | uppercase}} | {{ order.orderDate |date:'MMM d, h:mm
                   a'}}
                 </p>
 

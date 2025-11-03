@@ -22,12 +22,14 @@ export class RestaurantSignupComponent implements OnInit {
 
   ngOnInit(): void {
     this.signupForm = this.fb.group({
-      rname: ['', [Validators.required]],
-      oname: ['', [Validators.required]],
+      name: ['', [Validators.required]],
+      owner_name: ['', [Validators.required]],
       password: ['', [Validators.required, Validators.minLength(6)]],
       email: ['', [Validators.required, Validators.email]],
       phone: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
       address: ['', [Validators.required]],
+      cuisine_type: ['', [Validators.required]],
+      image_url: ['', [Validators.required]],
       termsAccepted: [false, [Validators.requiredTrue]]
     });
 

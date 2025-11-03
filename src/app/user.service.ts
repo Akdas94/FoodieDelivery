@@ -37,8 +37,8 @@ import { User } from './user';
   providedIn: 'root',
 })
 export class UserService {
-  private apiUrl = 'http://localhost:8080';
-  private loginUrl = 'http://localhost:8080/auth/login';
+  private apiUrl = 'http://localhost:8082';
+  private loginUrl = 'http://localhost:8082/auth/login';
 
   constructor(private http: HttpClient) { }
 

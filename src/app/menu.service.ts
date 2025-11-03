@@ -20,8 +20,7 @@ import { SearchMenuItem } from './models/searchmenuitem';
   providedIn: 'root'
 })
 export class MenuService {
-  private baseUrl = 'http://localhost:3000';
-  private apiurl = "http://localhost:8080"
+  private apiurl = "http://localhost:8082"
   constructor(private http: HttpClient) { }
 
 
@@ -56,7 +55,7 @@ export class MenuService {
     // Set up query parameters to send the search term to Spring
     let params = new HttpParams().set('query', query);
     
-    return this.http.get<SearchMenuItem[]>(`${this.apiurl}/menu-items/search`, { params: params })
+    return this.http.get<SearchMenuItem[]>(`${this.apiurl}/api/auth/menu-items/search`, { params: params })
       .pipe(
         catchError(error => {
           console.error('Menu Search Error:', error);

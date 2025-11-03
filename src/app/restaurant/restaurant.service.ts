@@ -7,25 +7,25 @@ import { MenuItem } from '../restaurant-dashboard/restaurantdb';
 
 
 
-export interface Restaurant {
-  id: number;
-  name: string;
-  rating: number;
-  image: string;
-}
+// export interface Restaurant {
+//   id: number;
+//   name: string;
+//   rating: number;
+//   image: string;
+// }
 
 @Injectable({
   providedIn: 'root'
 })
 export class RestaurantService {
 
-  private apiurl = 'http://localhost:8080';
+  private apiurl = 'http://localhost:8082';
 
   constructor(private http: HttpClient) { }
 
   // ✅ Existing method to fetch all restaurants from Spring Boot
-  getRestaurants(): Observable<Restaurant[]> {
-    return this.http.get<Restaurant[]>(`${this.apiurl}/api/auth/restaurants/getAllRestaurants`);
+  getRestaurants(): Observable<restaurantUsers[]> {
+    return this.http.get<restaurantUsers[]>(`${this.apiurl}/api/auth/restaurants/getAllRestaurants`);
   }
 
   // ✅ Added method to fetch menu items for a selected restaurant
@@ -42,10 +42,10 @@ export class RestaurantService {
   //Login Module //
 
   // 🔽 Existing JSON-server based methods (unchanged)
-  private restUrl = 'http://localhost:3000/restaurantUsers';
+  private restUrl = 'http://localhost:8082/api/auth/restaurants';
 
   signUp(restaurant: restaurantUsers): Observable<restaurantUsers> {
-    return this.http.post<restaurantUsers>(this.restUrl, restaurant);
+    return this.http.post<restaurantUsers>(`${this.restUrl}/createRestaurant`, restaurant);
   }
 
 

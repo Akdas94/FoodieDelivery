@@ -4,11 +4,11 @@ export interface DeliveryAgent {
     phone : number;
     email : string;
     status : string;
-    currentOrderID : number;
+    currentOrderID : number | null;
     todayEarning : number;
     totalEarning : number;
     totalDeliveries : number;
     rating : number;
     orders : {}[];
-    id : string;
+    id : number;
 }

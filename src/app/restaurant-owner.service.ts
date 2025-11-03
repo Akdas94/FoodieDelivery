@@ -63,13 +63,13 @@ import { restaurantUsers } from './restaurantUsers';
   providedIn: 'root'
 })
 export class RestaurantOwnerService {
-  private apiUrl = 'http://localhost:8080';
+  private apiUrl = 'http://localhost:8082';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   // GET: Fetch menu items by restaurant ID
   getMenuItemsByRestaurantId(restaurantId: number): Observable<MenuItem[]> {
-    return this.http.get<MenuItem[]>(`${this.apiUrl}/api/menu-items/getMenuItemsByRestaurantId/restaurant/${restaurantId}`).pipe(
+    return this.http.get<MenuItem[]>(`${this.apiUrl}/api/auth/menu-items/getMenuItemsByRestaurantId/restaurant/${restaurantId}`).pipe(
       tap(items => {
         items.forEach(item => console.log('Fetched menu item:', item));
       })
@@ -78,20 +78,20 @@ export class RestaurantOwnerService {
 
   // POST: Create a new menu item for a restaurant
   createMenuItem(restaurantId: number, item: MenuItem): Observable<MenuItem> {
-    return this.http.post<MenuItem>(`${this.apiUrl}/api/menu-items/createMenuItem/restaurant/${restaurantId}`, item);
+    return this.http.post<MenuItem>(`${this.apiUrl}/api/auth/menu-items/createMenuItem/restaurant/${restaurantId}`, item);
   }
 
   // PUT: Update an existing menu item by item ID
   updateMenuItem(itemId: number, item: MenuItem): Observable<MenuItem> {
-    return this.http.put<MenuItem>(`${this.apiUrl}/api/menu-items/updateMenuItem/${itemId}`, item);
+    return this.http.put<MenuItem>(`${this.apiUrl}/api/auth/menu-items/updateMenuItem/${itemId}`, item);
   }
 
   // DELETE: Delete a menu item by item ID
   deleteMenuItem(itemId: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/api/menu-items/deleteMenuItem/${itemId}`);
+    return this.http.delete<void>(`${this.apiUrl}/api/auth/menu-items/deleteMenuItem/${itemId}`);
   }
-  
-    getCustomers(email: String, password: String): Observable<restaurantUsers> {
-    return this.http.get<restaurantUsers>(`${this.apiUrl}/api/restaurants/${email}/${password}`);
+
+  getCustomers(email: String, password: String): Observable<restaurantUsers> {
+    return this.http.get<restaurantUsers>(`${this.apiUrl}/api/auth/restaurants/${email}/${password}`);
   }
 }

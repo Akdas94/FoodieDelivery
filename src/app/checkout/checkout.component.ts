@@ -4,9 +4,9 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
 import { CartService } from '../cart.service';
 import { OrderService } from '../orders.service';
-
-declare var Razorpay: any; 
-
+ 
+declare var Razorpay: any;
+ 
 @Component({
   selector: 'app-checkout',
   templateUrl: './checkout.component.html',
@@ -14,23 +14,23 @@ declare var Razorpay: any;
   styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent implements OnInit {
-
+ 
   // --- Properties ---
   cartDetails: any;
   customerData: any;
   currentUserId: number | null = null;
-  
+ 
   // Properties for the order summary calculation
   totalAmountWithGST: number = 0;
   deliveryFee: number = 0; // As requested, this is kept at 0
   gstPercentage: number = 0.05; // 18% GST
-
+ 
   // The form group for the billing and delivery address
   billingAddressForm!: FormGroup;
-
+ 
   // Razorpay Configuration (TEST KEY) - Use the key from application.properties
-  readonly razorpayKeyId: string = 'rzp_test_Ra3nmIP3wYElZa'; 
-
+  readonly razorpayKeyId: string = 'rzp_test_Ra3nmIP3wYElZa';
+ 
   // --- Constructor ---
   constructor(
     private orderService: OrderService,
@@ -39,7 +39,7 @@ export class CheckoutComponent implements OnInit {
     private cartService: CartService,
     private fb: FormBuilder
   ) {}
-
+ 
   // --- Lifecycle Hooks ---
   // ngOnInit is a lifecycle hook that runs when the component is first initialized.
   ngOnInit(): void {
@@ -54,10 +54,10 @@ export class CheckoutComponent implements OnInit {
       city: ['', Validators.required],
       zip: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
     });
-
+ 
     // 2. Get the current user's ID
     this.currentUserId = this.authService.getUserId();
-
+ 
     // 3. If a user is logged in, fetch their data and cart details
     if (this.currentUserId) {
       this.fetchCustomerData(this.currentUserId);
@@ -67,7 +67,7 @@ export class CheckoutComponent implements OnInit {
       this.router.navigate(['/login']);
     }
   }
-
+ 
   // --- Data Fetching Methods ---
   //Fetches the logged-in customer's data to pre-fill personal details in the form.
   fetchCustomerData(userId: number): void {
@@ -90,7 +90,7 @@ export class CheckoutComponent implements OnInit {
       }
     });
   }
-
+ 
   //Fetches the user's cart to display in the order summary.
   fetchCartData(userId: number): void {
     this.orderService.getCart(userId).subscribe({
@@ -105,41 +105,41 @@ export class CheckoutComponent implements OnInit {
       }
     });
   }
-
+ 
   // --- Calculation and Order Placement ---
   calculateFinalTotal(): void {
     if (this.cartDetails && this.cartDetails.totalAmount) {
       const subtotal = this.cartDetails.totalAmount;
       // Log the subtotal to the console to prove it's the correct value
       console.log(`Calculating total. Subtotal from cart is: ${subtotal}`);
-      
-      const gstAmount = subtotal * this.gstPercentage + 0.5;
+     
+      const gstAmount = subtotal * this.gstPercentage;
       this.totalAmountWithGST = subtotal + gstAmount + this.deliveryFee;
     }
   }
-
+ 
   finalizeOrder(razorpayResponse: any, razorpayOrderId: string): void {
     // 1. Get the delivery address details from the form.
     const addressData = this.billingAddressForm.value;
-
+ 
     // 2. Create the final order object. This object must match the OrderRequest DTO on the backend.
     const finalOrderData = {
       customerId: this.currentUserId,
       totalAmount: this.totalAmountWithGST, // Use the correctly calculated final total.
       deliveryAddress: `${addressData.address}, ${addressData.city}, ${addressData.state} - ${addressData.zip}`,
-      
+     
       // Add the real payment details from Razorpay.
       razorpayOrderId: razorpayResponse.razorpay_order_id,
       razorpayPaymentId: razorpayResponse.razorpay_payment_id,
       razorpaySignature: razorpayResponse.razorpay_signature
     };
-
+ 
     // 3. Call the orderService to send the order data to the backend.
     this.orderService.finalizeOrder(finalOrderData).subscribe({
       next: (order) => {
         console.log('Order placed successfully:', order);
         // alert('Payment Successful! Thank you for your order.');
-        
+       
         // After success, clear the cart and navigate the user to the home page.
         this.cartService.clearCart().subscribe(() => {
           this.router.navigate(['/']);
@@ -151,7 +151,7 @@ export class CheckoutComponent implements OnInit {
       }
     });
   }
-
+ 
   // This function is called when the user clicks the 'Pay Now' button. It initiates the payment process with Razorpay.
   onPlaceOrder(): void {
     // 1. Check if the address form is filled out correctly.
@@ -160,10 +160,10 @@ export class CheckoutComponent implements OnInit {
       this.billingAddressForm.markAllAsTouched();
       return;
     }
-
+ 
     // 2. Prepare the amount for Razorpay (in paise).
     const amountInPaise = Math.round(this.totalAmountWithGST * 100);
-
+ 
     // 3. Call the backend to create a Razorpay order.
     this.orderService.initiatePayment(amountInPaise, 'INR').subscribe({
       next: (razorpayOrder) => {
@@ -171,10 +171,10 @@ export class CheckoutComponent implements OnInit {
         // 4. Get address details for pre-filling Razorpay form.
         const addressData = this.billingAddressForm.value;
         const finalName = `${addressData.firstName} ${addressData.lastName}`;
-        
+       
         // 5. Configure Razorpay options.
         const options = {
-          key: this.razorpayKeyId, 
+          key: this.razorpayKeyId,
           amount: razorpayOrder.amountInPaise,
           currency: razorpayOrder.currency,
           name: 'FoodExpress',
@@ -203,7 +203,7 @@ export class CheckoutComponent implements OnInit {
             }
           }
         };
-
+ 
         // 7. Open the Razorpay payment modal.
         const rzp = new Razorpay(options);
         rzp.open();
@@ -215,3 +215,4 @@ export class CheckoutComponent implements OnInit {
     });
   }
 }
+ 

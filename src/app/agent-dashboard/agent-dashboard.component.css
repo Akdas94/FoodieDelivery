@@ -389,3 +389,53 @@ hr {
     pointer-events: none;
     font-size: 0.8rem;
 }
+
+/* Custom CSS for the Delivery Success Animation */
+.delivery-success-animation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #198754; /* success color border */
+    border-radius: 8px;
+    background-color: #d1e7dd; /* light success color background */
+    
+    /* Animation settings */
+    opacity: 0;
+    animation: fadeInScale 0.5s ease-out forwards;
+}
+
+.success-icon {
+    font-size: 3rem; /* Make the icon large */
+    color: #198754;
+    animation: bounceIn 0.8s ease-out; /* Add a subtle bounce */
+}
+
+/* Keyframes for the Animation */
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0.1);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}

@@ -1,12 +1,11 @@
 export interface restaurantUsers {
-    id?: string;
+    id: number;
     name: string;
-    oname: string;
+    owner_name: string;
     email: string;
     phone: number;
     password: string;
     address: string;
+    image_url: string;
+    cuisine_type: string;
 }
-
-
-

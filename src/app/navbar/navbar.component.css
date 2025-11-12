@@ -1,36 +1,24 @@
-/* --- Color and Value Definitions (Matching Checkout Theme) --- */
-/* Primary Orange: #f97316 */
-/* Dark Orange: #e06d15 */
-/* Dark Text: #212529 */
-/* Muted Text: #71717a */
-/* Subtle Background: hsl(220 13% 98%) */
-
-/* Global Navbar Container */
 .navbar {
-  /* ENSURES FULL WIDTH COVERAGE */
   width: 100%;
   top: 0px;
   background-color: #ffffff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* Slightly stronger shadow */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* Inner Wrapper for content alignment - **REMOVED max-width** to facilitate full-width control */
 .navbar-box {
-  width: 100%; /* Now covers the full width of the 'navbar' container */
+  width: 100%;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between; /* Distributes primary groups (Left, Search, Links, Right) */
+  justify-content: space-between;
 }
 
-/* Container for grouping elements for Flexbox control */
 .navbar-group {
   display: flex;
   align-items: center;
-  gap: 1.5rem; /* Standard gap between elements in a group */
+  gap: 1.5rem;
 }
 
-/* --- Logo Section (Extreme Left) --- */
 .logo-container {
   display: flex;
   align-items: center;
@@ -40,7 +28,7 @@
 
 .logo-image {
   border-radius: 10px;
-  height: 40px; /* Slightly bigger logo */
+  height: 40px;
   width: 40px;
   object-fit: cover;
   margin-right: 10px;
@@ -57,23 +45,22 @@
 }
 
 .logo-text .tagline {
-  display: block; /* Show tagline for better context next to the big logo */
+  display: block;
   font-size: 0.8rem;
   color: #71717a;
   margin: 0;
 }
 
-/* --- Location Indicator (Next to Logo) --- */
 .location-container {
   display: flex;
   align-items: center;
-  margin-left: 20px; /* Reduced margin */
+  margin-left: 20px;
   margin-right: 20px;
   cursor: pointer;
   padding: 0.5rem 0.75rem;
-  border-radius: 8px; /* Slightly bigger radius */
+  border-radius: 8px;
   transition: background-color 0.2s ease, border-color 0.2s ease;
-  border: 1px solid #e5e7eb; /* Light border by default */
+  border: 1px solid #e5e7eb;
   position: relative;
 }
 .location-container:hover {
@@ -107,12 +94,10 @@
   line-height: 1.2;
 }
 
-/* --- Search Bar (Center and Big) --- */
 .search-bar-container {
-  /* Key change: fixed width for a "somewhat big" center search bar */
   width: 450px; 
-  min-width: 300px; /* Ensures it doesn't get too small */
-  margin: 0 auto; /* Ensures it centers within its flex space */
+  min-width: 300px;
+  margin: 0 auto;
   position: relative;
 }
 
@@ -122,13 +107,12 @@
 }
 
 .search-wrapper input {
-  /* Big search bar padding */
   width: 100%;
-  padding: 0.75rem 1rem 0.75rem 3.2rem; /* Increased vertical padding and left space */
-  border-radius: 10px; /* Standardized radius */
-  border: 2px solid #ddd; /* Slightly thicker border */
+  padding: 0.75rem 1rem 0.75rem 3.2rem;
+  border-radius: 10px;
+  border: 2px solid #ddd;
   background-color: #f9f9f9;
-  font-size: 1rem; /* Bigger text */
+  font-size: 1rem;
   transition: all 0.2s ease;
 }
 
@@ -138,17 +122,16 @@
   top: 50%;
   transform: translateY(-50%);
   color: #6b7280;
-  font-size: 1.2rem; /* Bigger icon */
+  font-size: 1.2rem;
 }
 
 .search-wrapper input:focus {
   outline: none;
   border-color: #f97316;
-  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25); /* Bigger focus ring */
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25);
   background-color: #fff;
 }
 
-/* Search Dropdown */
 .search-dropdown {
     position: absolute;
     top: 100%;
@@ -184,16 +167,13 @@
 }
 
 
-/* --- Navigation Links (Justified) --- */
 .nav-links {
   display: flex;
   align-items: center;
-  /* Key change: pushes the nav links to fill the available space left of cart/profile */
   flex-grow: 1; 
-  /* Key change: Justify the links within their container */
   justify-content: space-evenly; 
-  max-width: 400px; /* Limit their max width so they don't stretch too much */
-  margin: 0 1rem; /* Space from search and action buttons */
+  max-width: 400px;
+  margin: 0 1rem;
 }
 
 .nav-links a {
@@ -202,7 +182,7 @@
   color: #555;
   text-decoration: none;
   position: relative;
-  padding: 0.25rem 1rem; /* Added padding for better hit area */
+  padding: 0.25rem 1rem;
   border-radius: 6px;
   transition: all 0.2s ease;
 }
@@ -220,13 +200,11 @@
   content: none;
 }
 
-/* --- Action Buttons (Extreme Right) --- */
 .right-group {
-  margin-left: auto; /* Ensures the group is pushed to the extreme right */
+  margin-left: auto;
 }
 
 .action-buttons {
-  /* This container is now inside .right-group */
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -238,13 +216,13 @@
   justify-content: center;
   background: transparent;
   border: none;
-  padding: 1rem; /* Larger padding for better click/tap target */
+  padding: 1rem;
   height: 50px;
   width: 50px;
-  border-radius: 50%; /* Round buttons */
+  border-radius: 50%;
   cursor: pointer;
   position: relative;
-  font-size: 1.5rem; /* Bigger icons */
+  font-size: 1.5rem;
   color: #555;
   transition: all 0.2s ease;
   text-decoration: none;
@@ -273,7 +251,6 @@
 }
 
 
-/* --- Location Dropdown Styles --- */
 .location-dropdown-icon {
     font-size: 0.75rem;
     color: #f97316;
@@ -281,7 +258,6 @@
     margin-left: 5px;
 }
 
-/* Style for the dropdown list */
 .location-dropdown {
     position: absolute;
     top: 100%;
@@ -319,7 +295,6 @@
 .location-dropdown .list-group-item:last-child {
     border-bottom: none;
 }
-
 .location-dropdown .list-group-item:hover {
     background-color: #fff3e0;
 }
@@ -335,9 +310,6 @@
 }
 
 
-/* --- Responsive Layout (Media Queries) --- */
-
-/* Hide search/links on small screens */
 .desktop-only-item {
     display: none;
 }
@@ -350,14 +322,12 @@
 }
 
 @media (min-width: 1400px) {
-    /* Optional: Limit content width on super-wide screens */
     .navbar-box {
         max-width: 1400px;
         margin: 0 auto;
     }
 }
 @media (max-width: 1200px) {
-    /* Adjustments for slightly smaller desktop screens */
     .search-bar-container {
         width: 350px;
     }
@@ -369,7 +339,6 @@
     }
 }
 @media (max-width: 991px) {
-    /* Mobile/Tablet adjustments */
     .navbar-box {
         justify-content: space-between;
         padding: 0.5rem 1rem;
@@ -377,7 +346,7 @@
     .location-container,
     .search-bar-container,
     .nav-links {
-        display: none; /* Hide location, search, and links on smaller screens */
+        display: none;
     }
     .logo-text .tagline {
         display: none;
@@ -396,4 +365,4 @@
     .right-group {
         gap: 0.25rem;
     }
-}
+  }

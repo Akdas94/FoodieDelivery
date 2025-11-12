@@ -1,13 +1,3 @@
-/* --- Color and Value Definitions (Matching Cart/Checkout) --- */
-/* Primary Orange: #f97316 */
-/* Dark Orange: #e06d15 */
-/* Dark Text: #212529 */
-/* Muted Text: #71717a */
-/* Subtle Background: hsl(220 13% 98%) */
-/* Card Radius: 10px */
-/* Card Shadow: 0 4px 10px rgba(0, 0, 0, 0.1) */
-/* Light Orange for icons: #fdb98a */
-
 .text-primary-light {
     color: #fdb98a;
 }
@@ -15,7 +5,6 @@
     color: #f97316 !important;
 }
 
-/* --- Layout and Page Wrapper (Matching Checkout) --- */
 .page-wrap {
     min-height: 100vh;
 }
@@ -28,13 +17,12 @@
     margin: 0 auto;
     padding: 0 15px;
 }
-/* New Layout Grid for Profile Page (Uses same flex ratio as Cart/Checkout) */
 .main-layout-profile {
     display: flex;
     gap: 30px;
 }
 .col-left-profile {
-    flex: 3.5; /* Slightly thinner sidebar for better content focus */
+    flex: 3.5;
     min-width: 250px;
 }
 .col-right-profile {
@@ -45,7 +33,6 @@
     top: 30px;
 }
 
-/* --- Header & Back Link (Matching Checkout) --- */
 .checkout-header {
     display: flex;
     align-items: center;
@@ -70,12 +57,11 @@
     margin: 0;
 }
 
-/* --- Profile Cards (Standardized) --- */
 .profile-card,
 .content-card {
     background-color: #fff;
-    border-radius: 10px; /* Standard radius */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Standard shadow */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     border: 1px solid #e0e0e0;
     padding: 2rem;
 }
@@ -90,7 +76,7 @@
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    border: 3px solid #f97316; /* Primary orange border */
+    border: 3px solid #f97316;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -100,7 +86,6 @@
     font-size: 3.5rem;
 }
 
-/* --- Navigation Buttons (Sidebar) --- */
 .nav-group {
     display: flex;
     flex-direction: column;
@@ -116,7 +101,7 @@
     font-size: 1rem;
     font-weight: 600;
     color: #555;
-    border-radius: 8px; /* Slightly rounded button */
+    border-radius: 8px;
     transition: all 0.2s ease;
     cursor: pointer;
     display: flex;
@@ -124,12 +109,12 @@
 }
 
 .nav-btn:hover {
-    background-color: #fef3c7; /* Light orange hover background */
+    background-color: #fef3c7;
     color: #e06d15;
 }
 
 .nav-btn.active {
-    background-color: #f97316; /* Solid orange background for active state */
+    background-color: #f97316;
     color: #fff;
     box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3);
 }
@@ -141,7 +126,7 @@
     width: 100%;
     padding: 0.75rem 1rem;
     background-color: transparent;
-    border: 2px solid #dc3545; /* Red border */
+    border: 2px solid #dc3545;
     color: #dc3545;
     border-radius: 8px;
     font-weight: 600;
@@ -158,7 +143,6 @@
 }
 
 
-/* --- Account Details Display --- */
 .detail-group {
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
@@ -179,7 +163,6 @@
     margin: 0;
 }
 
-/* Primary Action Button (Update Profile) - Adopted from Cart/Checkout */
 .btn-primary-main {
     background-color: #f97316; 
     color: #fff;
@@ -198,7 +181,6 @@
     transform: translateY(-1px);
 }
 
-/* --- Edit Form Styles (Adopted from Checkout) --- */
 .form-row {
     display: flex;
     gap: 1.5rem;
@@ -236,7 +218,6 @@
     outline: 0;
 }
 
-/* --- Orders History Styles (Refined) --- */
 .order-item-card {
     border: 1px solid #e0e0e0;
     background-color: #fcfcfc;
@@ -287,7 +268,7 @@
     flex-grow: 1;
 }
 
-.order-item-img {
+.order-food-item img {
     width: 60px;
     height: 60px;
     object-fit: cover;
@@ -313,7 +294,6 @@
     color: #f97316;
 }
 
-/* --- Status Badges (Refined) --- */
 .status-badge {
     font-size: 0.75rem;
     padding: 0.4em 0.8em;
@@ -324,16 +304,15 @@
 }
 
 .status-warning {
-    background-color: #f97316; /* Primary Orange for 'Placed'/'Processing' */
+    background-color: #f97316;
 }
 .status-primary {
-    background-color: #0d6efd; /* Standard Blue for 'Out for Delivery' */
+    background-color: #0d6efd;
 }
 .status-success {
-    background-color: #16a34a; /* Success Green for 'Delivered' */
+    background-color: #16a34a;
 }
 
-/* --- Help/FAQ Accordion Styles --- */
 .profile-accordion-item {
     border: 1px solid #e0e0e0;
     border-radius: 10px !important;
@@ -357,7 +336,6 @@
     border-top: 1px solid #eee;
 }
 
-/* --- Responsive Layout --- */
 @media (max-width: 992px) {
     .main-layout-profile {
         flex-direction: column;

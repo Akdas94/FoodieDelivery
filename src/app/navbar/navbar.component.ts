@@ -21,12 +21,11 @@ export class NavbarComponent implements OnInit, OnDestroy {
   showDropdown = false;
   searchSubject = new Subject<string>();
 
-  // --- Location Dropdown Properties ---
   showLocationDropdown: boolean = false;
-  currentCity: string = 'Coimbatore'; // Default selected city
+  currentCity: string = 'Coimbatore'; 
   majorCities: string[] = ['Coimbatore', 'Mumbai', 'Delhi', 'Pune', 'Nagpur', 'Bangalore', 'Chennai', 'Hyderabad'];
-  // ------------------------------------
-
+  
+  // Define navigation links
   navLinks = [
     { href: '/home', label: 'Home' },
     { href: '/restaurant', label: 'Restaurants' },
@@ -34,6 +33,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     { href: '/contactus', label: 'Contact' }
   ];
 
+  // User cart
   cart: UserCart | null = null;
 
   constructor(
@@ -45,6 +45,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
+
+    // Subscribe to cart updates
     this.cartService.cart$.subscribe(c => this.cart = c);
 
     this.searchSubject.pipe(
@@ -63,6 +65,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     });
   }
 
+  // Close dropdown when clicking outside
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
     if (!this.elementRef.nativeElement.contains(event.target)) {
@@ -70,12 +73,10 @@ export class NavbarComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnDestroy(): void {
-    // Required for cleanup if using document.addEventListener, but good practice to include.
-  }
-
-  // --- Location Dropdown Methods ---
-
+  // Cleanup on destroy
+  ngOnDestroy(): void {}
+  
+  // Toggle location dropdown
   toggleLocationDropdown() {
     this.showLocationDropdown = !this.showLocationDropdown;
     if (this.showLocationDropdown) {
@@ -83,35 +84,40 @@ export class NavbarComponent implements OnInit, OnDestroy {
     }
   }
 
+  // Select a city
   selectCity(city: string) {
     this.currentCity = city;
     this.showLocationDropdown = false;
   }
 
-  // ------------------------------------
-
+  // Get cart item count
   get cartItemCount(): number {
     return this.cart?.itemCount ?? 0;
   }
 
+  // Handle search input changes
   onSearchChange(query: string) {
     this.showLocationDropdown = false;
     this.searchSubject.next(query);
   }
 
+  // Handle selection of a search result
   onSelectItem(item: any) {
     this.showDropdown = false;
     this.router.navigate(['/restaurant', item.restaurantId]);
   }
 
+  // Handle cart icon click
   onCartClick() {
     this.navigateWithAuth('/cart');
   }
 
+  // Handle profile icon click
   onProfileClick() {
     this.navigateWithAuth('/profile');
   }
 
+  // Navigate with authentication check
   navigateWithAuth(targetRoute: string) {
     if (this.authService.isAuthenticated()) {
       this.router.navigate([targetRoute]);

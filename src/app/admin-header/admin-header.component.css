@@ -1,4 +1,3 @@
-/* ========== Admin Header ========== */
 .admin-header {
     background: linear-gradient(90deg, #fc8019 0%, #e23744 100%);
     color: #fff;
@@ -8,7 +7,6 @@
     z-index: 1000;
 }
 
-/* Branding */
 .admin-header h4 {
     font-size: 1.5rem;
     font-weight: 700;
@@ -21,7 +19,6 @@
     color: #f8f9fa;
 }
 
-/* Navigation Tabs */
 .admin-header .nav-link {
     font-weight: 500;
     font-size: 1rem;
@@ -43,7 +40,6 @@
 }
 
 
-/* User Actions */
 .admin-header .btn-outline-light {
     border-color: #fff;
     color: #fff;
@@ -56,7 +52,6 @@
     color: #e23744;
 }
 
-/* Responsive Layout */
 @media (max-width: 768px) {
     .admin-header h4 {
         font-size: 1.25rem;

@@ -1,106 +1,22 @@
-// import { Component, OnInit } from '@angular/core';
-// import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-// import { ActivatedRoute, Router } from '@angular/router';
-// import { RouterModule } from '@angular/router';
-// import { CommonModule } from '@angular/common';
-// import { CartService } from '../cart.service';
-// import { AuthService } from '../auth.service';
-// import { UserService } from '../user.service';
-// import { User } from '../user';
-
-// @Component({
-//   selector: 'app-login',
-//   templateUrl: './login.component.html',
-//   styleUrls: ['./login.component.css'],
-//   standalone: false,
-//   // imports: [RouterModule, CommonModule, ReactiveFormsModule]
-// })
-// export class LoginComponent implements OnInit {
-//   loginForm!: FormGroup;
-//   message = '';
-
-//   redirectUrl: string = '/home';
-
-//   constructor(
-//     private fb: FormBuilder,
-//     private userService: UserService,
-//     private router: Router,
-//     private route: ActivatedRoute,
-//     private authService: AuthService,
-//     private cartService:CartService
-//   ) { }
-
-//   ngOnInit(): void {
-//     this.loginForm = this.fb.group({
-//       email: ['', [Validators.required, Validators.email]],
-//       password: ['', [Validators.required, Validators.minLength(6)]],
-//     });
-
-//     const container = document.getElementById('container') as HTMLElement;
-//     const registerBtn = document.getElementById('register') as HTMLButtonElement;
-//     const loginBtn = document.getElementById('login') as HTMLButtonElement;
-
-//     if (registerBtn && container) {
-//       registerBtn.addEventListener('click', () => {
-//         container.classList.add('active');
-//       });
-//     }
-
-//     if (loginBtn && container) {
-//       loginBtn.addEventListener('click', () => {
-//         container.classList.remove('active');
-//       });
-//     }
-
-//     this.route.queryParams.subscribe(params => {
-//       this.redirectUrl = params['redirect'] || '/home';
-//     });
-//   }
-
-//   onLoginSuccess(): void {
-//     if (this.loginForm.invalid) return;
-
-//     const { email, password } = this.loginForm.value;
-
-//     this.userService.getCustomers().subscribe((user: User[]) => {
-//       const matchedUser = user.find(
-//         (user) => user.email === email && user.password === password
-//       );
-
-//       if (matchedUser) {
-//         this.message = 'Login successful!';
-//         this.authService.login(matchedUser);
-//         this.router.navigate([this.redirectUrl]);this.cartService.loadCart();
-//       } else {
-//         this.message = 'Invalid email or password.';
-//         this.loginForm.get('email')?.setErrors({ invalid: true });
-//         this.loginForm.get('password')?.setErrors({ invalid: true });
-//       }
-//     });
-//   }
-// }
-
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
 import { CartService } from '../cart.service';
 import { AuthService } from '../auth.service';
 import { UserService } from '../user.service';
-import { User } from '../user';
-import { HttpResponse } from '@angular/common/module.d-CnjH8Dlt';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
   standalone: false,
-  // imports: [RouterModule, CommonModule, ReactiveFormsModule]
 })
 export class LoginComponent implements OnInit {
   loginForm!: FormGroup;
   message = '';
+  snackbarMessage = '';
+  showSnackbar = false;
 
   redirectUrl: string = '/home';
 
@@ -110,10 +26,12 @@ export class LoginComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private authService: AuthService,
-    private cartService: CartService
+    private cartService: CartService,
+    private snackBar: MatSnackBar
   ) { }
 
   ngOnInit(): void {
+    // Initialize login form with validators
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
@@ -123,18 +41,21 @@ export class LoginComponent implements OnInit {
     const registerBtn = document.getElementById('register') as HTMLButtonElement;
     const loginBtn = document.getElementById('login') as HTMLButtonElement;
 
+    // Toggle to registration form
     if (registerBtn && container) {
       registerBtn.addEventListener('click', () => {
         container.classList.add('active');
       });
     }
 
+    // Toggle to login form
     if (loginBtn && container) {
       loginBtn.addEventListener('click', () => {
         container.classList.remove('active');
       });
     }
 
+    // Get redirect URL from query parameters
     this.route.queryParams.subscribe(params => {
       this.redirectUrl = params['redirect'] || '/home';
     });
@@ -145,95 +66,14 @@ export class LoginComponent implements OnInit {
 
   }
 
-  // onLoginSuccess(): void {
-  //   if (this.loginForm.invalid) return;
-
-  //   const { email, password } = this.loginForm.value;
-
-  //   this.userService.getCustomers().subscribe((user: User[]) => {
-  //     const matchedUser = user.find(
-  //       (user) => user.email === email && user.password === password
-  //     );
-
-  //     if (matchedUser) {
-  //       this.message = 'Login successful!';
-  //       this.authService.login(matchedUser);
-  //       this.router.navigate([this.redirectUrl]);this.cartService.loadCart();
-  //     } else {
-  //       this.message = 'Invalid email or password.';
-  //       this.loginForm.get('email')?.setErrors({ invalid: true });
-  //       this.loginForm.get('password')?.setErrors({ invalid: true });
-  //     }
-  //   });
-
-
-  // LogIn Backend
-  // this.userService.login({ email, password }).subscribe({
-  //   next: (user: User) => {
-  //     this.message = 'Login successful!';
-  //     this.authService.login(user); // store user in auth service
-  //     this.router.navigate([this.redirectUrl]);
-  //     this.cartService.loadCart();
-  //   },
-  //   error: (err) => {
-  //     this.message = err.status === 401 ? 'Invalid password.' : 'User not found.';
-  //     this.loginForm.get('email')?.setErrors({ invalid: true });
-  //     this.loginForm.get('password')?.setErrors({ invalid: true });
-  //   }
-  // });
-  // }
-
-  //   onLoginSuccess(): void {
-  //   if (this.loginForm.invalid) return;
-
-  //   const { email, password } = this.loginForm.value;
-
-  //   this.userService.login(email, password).subscribe({
-  //     next: (response: any) => {
-  //       //  Store token and user info
-  //       const token = response.token;
-  //       localStorage.setItem('jwtToken', token);
-
-  //       // Optional: decode token to get user info or fetch user from backend
-  //       this.authService.setCurrentUser({ email }); // or fetch full user object if needed
-
-  //       this.message = 'Login successful!';
-  //       this.cartService.loadCart();
-  //       this.router.navigate(['/home']);
-  //     },
-  //     error: (err) => {
-  //       this.message = err.status === 401 ? 'Invalid password.' : 'User not found.';
-  //       this.loginForm.get('email')?.setErrors({ invalid: true });
-  //       this.loginForm.get('password')?.setErrors({ invalid: true });
-  //     }
-  //   });
-  // }
-
-  // loginFormValidation()
-  // {
-  //   let email = this.loginForm.get(['email'])?.value;
-  //   let password = this.loginForm.get(['password'])?.value;
-
-  //   this.userService.login(email, password).subscribe
-  //   ({
-  //     next : (data:HttpResponse<any>) =>{
-  //       console.log("Recieved data is: "+JSON.stringify(data));
-
-  //       alert("You are a valid user");
-  //     },
-
-  //     error : (err) => alert("Invalid Credentails"),
-  //     complete : () => console.log('Login operation is complete')
-  //   });
-  // }
-
-
+  // Handle login form submission
   loginFormValidation(): void {
     if (this.loginForm.invalid) return;
 
     const email = this.loginForm.get('email')?.value;
     const password = this.loginForm.get('password')?.value;
 
+    // Call login API
     this.userService.login(email, password).subscribe({
       next: (response: any) => {
         const token = response.token;
@@ -243,50 +83,25 @@ export class LoginComponent implements OnInit {
           this.authService.setToken(token);
           this.authService.setCurrentUser(user);
           this.cartService.loadCart();
-          this.message = 'Login successful!';
-          alert('You are a valid user');
-          this.router.navigate(['/home']);
+          
+          this.snackbarMessage = 'Welcome back, ' + user.name + '!';
+          this.showSnackbar = true;
+          setTimeout(() => this.showSnackbar = false, 3000);
+          setTimeout(()=> this.router.navigate(['/home']), 2000);
         } else {
-          alert('Login failed: Invalid response from server');
+          this.snackbarMessage = 'Login failed: Invalid response from server';
+          this.showSnackbar = true;
+          setTimeout(() => this.showSnackbar = false, 3000);
+          console.log('Login failed: Invalid response from server');
         }
       },
-      error: () => alert('Invalid Credentials'),
+      error: () => {
+        this.snackbarMessage = 'Login failed: Please check your email and password';
+        this.showSnackbar = true;
+        setTimeout(() => this.showSnackbar = false, 3000);
+      },
+      
       complete: () => console.log('Login operation is complete')
     });
   }
-
-
-
-
-  //   loginFormValidation(): void {
-  //   if (this.loginForm.invalid) return;
-
-  //   const email = this.loginForm.get('email')?.value;
-  //   const password = this.loginForm.get('password')?.value;
-
-  //   this.userService.login(email, password).subscribe({
-  //     next: (response: any) => {
-  //       // ✅ Store token
-  //       const token = response.token;
-  //       localStorage.setItem('jwtToken', token);
-
-  //       // ✅ Store user info (optional: decode token or fetch user)
-  //       this.authService.setCurrentUser({ email });
-
-  //       // ✅ Show success message and redirect
-  //       this.message = 'Login successful!';
-  //       alert('You are a valid user');
-  //       this.cartService.loadCart();
-  //       this.router.navigate(['/home']);
-  //     },
-  //     error: () => {
-  //       this.message = 'Invalid credentials';
-  //       alert('Invalid Credentials');
-  //       this.loginForm.get('email')?.setErrors({ invalid: true });
-  //       this.loginForm.get('password')?.setErrors({ invalid: true });
-  //     },
-  //     complete: () => console.log('Login operation is complete')
-  //   });
-  // }
-
 }

@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./cart.component.css']
 })
 export class CartComponent implements OnInit, OnDestroy {
-[x: string]: any;
+  [x: string]: any;
   cart: UserCart | null = null;
   private sub = new Subscription();
 
@@ -25,6 +25,7 @@ export class CartComponent implements OnInit, OnDestroy {
     this.sub.unsubscribe();
   }
 
+  // Increase item quantity
   increase(cartItemId: number): void {
     this.cartService.increaseQuantity(cartItemId).subscribe({
       next: () => { },
@@ -32,6 +33,7 @@ export class CartComponent implements OnInit, OnDestroy {
     });
   }
 
+  // Decrease item quantity
   decrease(cartItemId: number): void {
     this.cartService.decreaseQuantity(cartItemId).subscribe({
       next: () => { },
@@ -39,6 +41,7 @@ export class CartComponent implements OnInit, OnDestroy {
     });
   }
 
+  // Remove item from cart
   remove(item: Cartitem): void {
     this.cartService.removeItem(item).subscribe({
       next: () => { },
@@ -46,6 +49,7 @@ export class CartComponent implements OnInit, OnDestroy {
     });
   }
 
+  // Clear the entire cart
   clear(): void {
     this.cartService.clearCart().subscribe({
       next: () => { },
@@ -53,22 +57,27 @@ export class CartComponent implements OnInit, OnDestroy {
     });
   }
 
+  // Calculate subtotal
   getSubtotal(): number {
     return this.cart?.items.reduce((s, i) => s + i.price * i.quantity, 0) || 0;
   }
 
+  // Calculate delivery fee
   getDeliveryFee(): number {
     return this.getSubtotal() > 500 ? 0 : 0;
   }
 
+  // Calculate GST (5%)
   getGST(): number {
     return Math.round(this.getSubtotal() * 0.05);
   }
 
+  // Calculate total amount
   trackByLine(_: number, item: Cartitem): number {
     return item.cartItemId;
   }
 
+  // Navigate to checkout page
   checkout(): void {
     this.router.navigate(['/checkout']);
   }

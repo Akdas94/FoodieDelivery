@@ -1,4 +1,3 @@
-/* ===== Admin Header Container ===== */
 .admin-header {
     font-family: 'Segoe UI', sans-serif;
     background-color: #f9fafb;
@@ -8,7 +7,6 @@
     z-index: 100;
 }
 
-/* ===== Branding Section ===== */
 .admin-header .fs-3 {
     color: #10b981;
 }
@@ -25,7 +23,6 @@
     color: #6b7280;
 }
 
-/* ===== User Actions ===== */
 .admin-header .btn {
     font-weight: 500;
     border-radius: 6px;
@@ -38,7 +35,6 @@
     color: #6b7280 !important;
 }
 
-/* ===== Notification Bell ===== */
 .admin-header .bi-bell {
     color: #374151;
     cursor: pointer;
@@ -52,13 +48,11 @@
     border-radius: 999px;
 }
 
-/* ===== Foodie Delivery Theme Background ===== */
 .foodie-bg {
     background: linear-gradient(90deg, #ff5722, #ff7043);
     border-bottom: none;
 }
 
-/* ===== Navigation Links ===== */
 .admin-header .nav-link {
     font-weight: 500;
     text-decoration: none;
@@ -76,7 +70,6 @@
     font-weight: 600;
 }
 
-/* ===== Buttons ===== */
 .admin-header .btn {
     font-weight: 500;
     border-radius: 6px;
@@ -93,7 +86,6 @@
     color: #ff5722;
 }
 
-/* ===== Responsive Layout ===== */
 @media (max-width: 768px) {
     .admin-header .d-flex {
         flex-direction: column;
@@ -111,7 +103,6 @@
     }
 }
 
-/* ===== Responsive Layout ===== */
 @media (max-width: 768px) {
     .admin-header .d-flex {
         flex-direction: column;

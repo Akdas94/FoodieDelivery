@@ -25,6 +25,8 @@ import { AboutUsComponent } from './about-us/about-us.component';
 import { HelpPageComponent } from './help-page/help-page.component';
 
 const routes: Routes = [
+
+  // Default Customer routes
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
   { path: 'restaurant', component: RestaurantComponent },
@@ -41,13 +43,13 @@ const routes: Routes = [
   { path: 'navbar', component: NavbarComponent },
   { path: 'footer', component: FooterComponent },
 
-  //for restaurant
+  // Restaurant routes
   { path: 'restaurantLogin', component: RestaurantLoginComponent },
   { path: 'restaurantSignup', component: RestaurantSignupComponent },
   { path: 'restaurantDashboard', component: RestaurantDashboardComponent },
 
 
-  //for admin
+  // Admin routes
   { path: 'adminLogin', component: AdminLoginComponent },
   { path: 'adminDashboard', component: AdminDashboardComponent },
   { path: 'admin-dashboard', component: AdminDashboardComponent },
@@ -63,4 +65,3 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class AppRoutingModule { }
-

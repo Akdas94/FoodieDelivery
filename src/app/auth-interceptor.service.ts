@@ -11,45 +11,19 @@ export class AuthInterceptorService {
 
   constructor(private user: UserService) { }
 
-  // intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>>
-  // {
-  //   // Get the token from localhost
-  //   const token = this.user.getToken();
-
-  //   // If the token is there in the local storage, append it to the url in the header portion
-  //   if(token)
-  //   {
-  //     const clone = req.clone({
-  //       headers: req.headers.set('Authorization', 'Bearer '+token)
-  //     });
-  //     console.log('To be sent for the server : '+JSON.stringify(clone))
-
-  //     return next.handle(clone);
-  //   }
-  //   return next.handle(req);
-  // }
-
-  /*
-AuthService handles business logic: login, logout, token storage, session checks.
-
-AuthInterceptor handles transport-level concerns: modifying HTTP requests before they’re sent.
-
-Keeping them separate ensures each class has a single responsibility, making your code easier to maintain, test, and extend.
-
-Interceptor Is registered with Angular’s HTTP_INTERCEPTORS and runs automatically for every HTTP request.
-
-*/
-
+  // Intercept HTTP requests to add Authorization header
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const isPublicEndpoint = req.url.includes('/auth/register') || req.url.includes('/auth/login');
 
+    // Bypass adding token for public endpoints
     if (isPublicEndpoint) {
-      // Don't attach token for public endpoints
       return next.handle(req);
     }
 
+    // Retrieve token from UserService
     const token = this.user.getToken();
 
+    // If token exists, clone request and add Authorization header
     if (token) {
       const clone = req.clone({
         headers: req.headers.set('Authorization', 'Bearer ' + token)
@@ -58,6 +32,7 @@ Interceptor Is registered with Angular’s HTTP_INTERCEPTORS and runs automatica
       return next.handle(clone);
     }
 
+    // If no token, proceed with original request
     return next.handle(req);
   }
 

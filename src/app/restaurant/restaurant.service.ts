@@ -7,13 +7,6 @@ import { MenuItem } from '../restaurant-dashboard/restaurantdb';
 
 
 
-// export interface Restaurant {
-//   id: number;
-//   name: string;
-//   rating: number;
-//   image: string;
-// }
-
 @Injectable({
   providedIn: 'root'
 })
@@ -23,43 +16,39 @@ export class RestaurantService {
 
   constructor(private http: HttpClient) { }
 
-  // ✅ Existing method to fetch all restaurants from Spring Boot
+  // Fetch all restaurants
   getRestaurants(): Observable<restaurantUsers[]> {
     return this.http.get<restaurantUsers[]>(`${this.apiurl}/api/auth/restaurants/getAllRestaurants`);
   }
 
-  // ✅ Added method to fetch menu items for a selected restaurant
+  // Fetch menu items by restaurant ID
   getMenuItemsByRestaurantId(restaurantId: number): Observable<MenuItem[]> {
     return this.http.get<MenuItem[]>(`${this.apiurl}/api/auth/menu-items/getMenuItemsByRestaurantId/restaurant/${restaurantId}`);
   }
 
+  // Fetch restaurant by email and password
   getCustomers(email: String, password: String): Observable<restaurantUsers> {
     return this.http.get<restaurantUsers>(`${this.apiurl}/api/auth/restaurants/${email}/${password}`);
   }
 
-
-
-  //Login Module //
-
-  // 🔽 Existing JSON-server based methods (unchanged)
   private restUrl = 'http://localhost:8082/api/auth/restaurants';
 
+  // Register new restaurant
   signUp(restaurant: restaurantUsers): Observable<restaurantUsers> {
     return this.http.post<restaurantUsers>(`${this.restUrl}/createRestaurant`, restaurant);
   }
 
-
+  // Update restaurant details
   updateCustomer(id: number, restaurants: restaurantUsers): Observable<restaurantUsers> {
     return this.http.put<restaurantUsers>(`${this.restUrl}/${id}`, restaurants);
   }
 
-
-
-  //extra functionality using json server
+  // Fetch all menu items
   getAllMenuItems(): Observable<any[]> {
     return this.http.get<any[]>('/api/auth/menu-items');
   }
 
+  // Search menu items by name
   searchMenuItems(query: string): Observable<any[]> {
     return this.getAllMenuItems().pipe(
       map(items => items.filter(item => item.name.toLowerCase().includes(query.toLowerCase())))

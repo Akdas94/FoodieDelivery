@@ -1,6 +1,6 @@
 <nav class="navbar">
   <div class="navbar-box">
-    <!-- Logo -->
+    
     <div class="logo-container">
       <div class="logo-icon">
         <a class="icon-placeholder" [routerLink]="['/home']">
@@ -13,18 +13,18 @@
         <p>Delivering Happiness</p>
       </div>
 
-      <!-- Deliver Location (Updated for Dropdown) -->
+      
       <div class="location-container desktop-only-item" (click)="toggleLocationDropdown()">
         <i class="bi bi-geo-alt location-icon"></i>
         <div class="location-text">
           <p class="deliver-to">Deliver to</p>
           <p class="current-location">{{ currentCity }}</p>
         </div>
-        <!-- Dropdown Arrow Icon with rotation -->
+        
         <i class="bi bi-chevron-down location-dropdown-icon"
           [style.transform]="showLocationDropdown ? 'rotate(180deg)' : 'rotate(0deg)'"></i>
 
-        <!-- Location Dropdown Content -->
+        
         <div class="location-dropdown" *ngIf="showLocationDropdown">
           <ul class="list-group">
             <li
@@ -40,7 +40,7 @@
         </div>
       </div>
 
-      <!-- Search bar (Corrected class name to desktop-only-item) -->
+      
       <div class="search-bar-container desktop-only-item position-relative">
         <div class="search-wrapper">
           <i class="bi bi-search search-icon"></i>
@@ -52,7 +52,7 @@
           />
         </div>
 
-        <!-- Search Dropdown -->
+        
         <div class="search-dropdown" *ngIf="showDropdown">
           <ul class="list-group">
             <li
@@ -69,7 +69,7 @@
         </div>
       </div>
 
-      <!-- Nav links (Corrected class name to desktop-only-item) -->
+      
       <div class="nav-links desktop-only-item">
         <a *ngFor="let link of navLinks" [routerLink]="link.href" routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: true }">
@@ -77,9 +77,9 @@
         </a>
       </div>
 
-      <!-- Action buttons -->
+      
       <div class="action-buttons">
-        <!-- Cart -->
+        
         <a (click)="onCartClick()" class="btn-ghost-icon position-relative">
           <i class="bi bi-cart fs-5"></i>
           <span *ngIf="cartItemCount > 0" class="cart-badge">
@@ -88,7 +88,7 @@
         </a>
       </div>
 
-      <!-- User Profile -->
+      
       <a (click)="onProfileClick()" class="btn-ghost-icon">
         <i class="bi bi-person"></i>
       </a>

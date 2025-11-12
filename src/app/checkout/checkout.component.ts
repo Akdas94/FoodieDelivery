@@ -14,24 +14,22 @@ declare var Razorpay: any;
   styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent implements OnInit {
- 
-  // --- Properties ---
+
+  // variables to hold
   cartDetails: any;
   customerData: any;
   currentUserId: number | null = null;
  
-  // Properties for the order summary calculation
   totalAmountWithGST: number = 0;
-  deliveryFee: number = 0; // As requested, this is kept at 0
-  gstPercentage: number = 0.05; // 18% GST
- 
-  // The form group for the billing and delivery address
+  deliveryFee: number = 0; 
+  gstPercentage: number = 0.05; 
+  
   billingAddressForm!: FormGroup;
- 
-  // Razorpay Configuration (TEST KEY) - Use the key from application.properties
+  
+  // Razorpay Key ID kept readonly because it should not be changed
   readonly razorpayKeyId: string = 'rzp_test_Ra3nmIP3wYElZa';
  
-  // --- Constructor ---
+  // Inject necessary services
   constructor(
     private orderService: OrderService,
     private authService: AuthService,
@@ -39,11 +37,11 @@ export class CheckoutComponent implements OnInit {
     private cartService: CartService,
     private fb: FormBuilder
   ) {}
- 
-  // --- Lifecycle Hooks ---
-  // ngOnInit is a lifecycle hook that runs when the component is first initialized.
+  
+  // Initialize component
   ngOnInit(): void {
-    // 1. Create the reactive form for the address and add validators
+    
+    // Initialize billing address form with validators
     this.billingAddressForm = this.fb.group({
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
@@ -54,11 +52,11 @@ export class CheckoutComponent implements OnInit {
       city: ['', Validators.required],
       zip: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
     });
- 
-    // 2. Get the current user's ID
+    
+    // Get current user ID
     this.currentUserId = this.authService.getUserId();
- 
-    // 3. If a user is logged in, fetch their data and cart details
+    
+    // Fetch customer and cart data if user is logged in
     if (this.currentUserId) {
       this.fetchCustomerData(this.currentUserId);
       this.fetchCartData(this.currentUserId);
@@ -67,9 +65,8 @@ export class CheckoutComponent implements OnInit {
       this.router.navigate(['/login']);
     }
   }
- 
-  // --- Data Fetching Methods ---
-  //Fetches the logged-in customer's data to pre-fill personal details in the form.
+  
+  // Fetch customer data to prefill billing form
   fetchCustomerData(userId: number): void {
     this.orderService.getCustomer(userId).subscribe({
       next: customer => {
@@ -91,7 +88,7 @@ export class CheckoutComponent implements OnInit {
     });
   }
  
-  //Fetches the user's cart to display in the order summary.
+  // Fetch cart details for the user 
   fetchCartData(userId: number): void {
     this.orderService.getCart(userId).subscribe({
       next: cart => {
@@ -106,11 +103,11 @@ export class CheckoutComponent implements OnInit {
     });
   }
  
-  // --- Calculation and Order Placement ---
+  // Calculate final total including GST and delivery fee
   calculateFinalTotal(): void {
     if (this.cartDetails && this.cartDetails.totalAmount) {
       const subtotal = this.cartDetails.totalAmount;
-      // Log the subtotal to the console to prove it's the correct value
+      
       console.log(`Calculating total. Subtotal from cart is: ${subtotal}`);
      
       const gstAmount = subtotal * this.gstPercentage;
@@ -118,61 +115,60 @@ export class CheckoutComponent implements OnInit {
     }
   }
  
+  // Finalize order after successful payment
   finalizeOrder(razorpayResponse: any, razorpayOrderId: string): void {
-    // 1. Get the delivery address details from the form.
+    
     const addressData = this.billingAddressForm.value;
- 
-    // 2. Create the final order object. This object must match the OrderRequest DTO on the backend.
+    
+    // Prepare final order data to send to backend
     const finalOrderData = {
       customerId: this.currentUserId,
-      totalAmount: this.totalAmountWithGST, // Use the correctly calculated final total.
+      totalAmount: this.totalAmountWithGST, 
       deliveryAddress: `${addressData.address}, ${addressData.city}, ${addressData.state} - ${addressData.zip}`,
-     
-      // Add the real payment details from Razorpay.
+      
       razorpayOrderId: razorpayResponse.razorpay_order_id,
       razorpayPaymentId: razorpayResponse.razorpay_payment_id,
       razorpaySignature: razorpayResponse.razorpay_signature
     };
- 
-    // 3. Call the orderService to send the order data to the backend.
+    
+    // Send final order data to backend to complete the order
     this.orderService.finalizeOrder(finalOrderData).subscribe({
       next: (order) => {
         console.log('Order placed successfully:', order);
-        // alert('Payment Successful! Thank you for your order.');
-       
-        // After success, clear the cart and navigate the user to the home page.
+        
+        localStorage.setItem('newOrderPlaced', 'true');
+        
         this.cartService.clearCart().subscribe(() => {
           this.router.navigate(['/']);
         });
       },
       error: (err) => {
         console.error('Failed to finalize order:', err);
-        alert('There was an error placing your order. Please contact support.');
+        console.log('There was an error placing your order. Please contact support.');
       }
     });
   }
  
-  // This function is called when the user clicks the 'Pay Now' button. It initiates the payment process with Razorpay.
+  // Handle place order button click
   onPlaceOrder(): void {
-    // 1. Check if the address form is filled out correctly.
+    
     if (this.billingAddressForm.invalid) {
-      alert('Please fill out all billing and delivery address details correctly.');
+      console.log('Please fill out all billing and delivery address details correctly.');
       this.billingAddressForm.markAllAsTouched();
       return;
     }
- 
-    // 2. Prepare the amount for Razorpay (in paise).
+    
     const amountInPaise = Math.round(this.totalAmountWithGST * 100);
- 
-    // 3. Call the backend to create a Razorpay order.
+    
+    // Initiate payment with Razorpay
     this.orderService.initiatePayment(amountInPaise, 'INR').subscribe({
       next: (razorpayOrder) => {
         console.log('Razorpay Order from Backend (before options):', razorpayOrder);
-        // 4. Get address details for pre-filling Razorpay form.
+        
         const addressData = this.billingAddressForm.value;
         const finalName = `${addressData.firstName} ${addressData.lastName}`;
-       
-        // 5. Configure Razorpay options.
+        
+        // Configure Razorpay payment options
         const options = {
           key: this.razorpayKeyId,
           amount: razorpayOrder.amountInPaise,
@@ -194,7 +190,7 @@ export class CheckoutComponent implements OnInit {
           },
           handler: (response: any) => {
             console.log('Razorpay Response from Handler:', response);
-            // 6. On successful payment, finalize the order with our backend.
+            
             this.finalizeOrder(response, razorpayOrder.razorpayOrderId);
           },
           modal: {
@@ -204,13 +200,12 @@ export class CheckoutComponent implements OnInit {
           }
         };
  
-        // 7. Open the Razorpay payment modal.
+        // Open Razorpay payment modal
         const rzp = new Razorpay(options);
         rzp.open();
       },
       error: (err) => {
         console.error('Failed to initiate payment with Razorpay:', err);
-        alert('Could not initiate payment. Please try again later.');
       }
     });
   }

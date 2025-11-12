@@ -1,4 +1,3 @@
-/* Variables for consistency */
 :root {
     --primary-orange: #f97316;
     --dark-text: #212529;
@@ -7,7 +6,6 @@
     --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
-/* --- Hero Section Styling --- */
 .restaurant-hero {
     background: linear-gradient(135deg, var(--primary-orange) 0%, #e06d15 100%);
     color: white;
@@ -16,11 +14,9 @@
 }
 
 .restaurant-hero h1, .restaurant-hero p {
-    /* Increased shadow for better visibility against the light background */
     text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); 
 }
 
-/* --- Section Title --- */
 .section-title {
     font-size: 2rem;
     font-weight: 700;
@@ -30,24 +26,20 @@
     padding-bottom: 5px;
 }
 
-/* --- Grid Layout (Modern Responsive Design) --- */
 .restaurant-grid {
     display: grid;
-    /* Default: 1 column on mobile */
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px; /* Space between cards */
+    gap: 30px;
     padding-bottom: 3rem;
 }
 
-/* --- Card Link and Wrapper --- */
 .card-link {
     text-decoration: none;
     color: inherit;
-    display: block; /* Makes the entire link block-level */
+    display: block;
     height: 100%;
 }
 
-/* --- Restaurant Card Styles --- */
 .restaurant-card {
     border: none;
     border-radius: 12px;
@@ -63,10 +55,9 @@
     cursor: pointer;
 }
 
-/* --- Image and Badge --- */
 .card-image-container {
     position: relative;
-    height: 180px; /* Consistent image height */
+    height: 180px;
     overflow: hidden;
 }
 
@@ -94,7 +85,6 @@
     z-index: 5;
 }
 
-/* --- Card Body --- */
 .card-body {
     padding: 1rem 1.25rem;
 }
@@ -112,7 +102,6 @@
     margin-bottom: 1rem;
 }
 
-/* --- Rating and Price Details --- */
 .card-details {
     display: flex;
     justify-content: space-between;
@@ -124,7 +113,7 @@
 .rating-badge {
     display: inline-flex;
     align-items: center;
-    background-color: #4caf50; /* Green for good rating */
+    background-color: #4caf50;
     color: white;
     padding: 3px 8px;
     border-radius: 4px;
@@ -135,7 +124,7 @@
 .rating-badge i {
     font-size: 0.9rem;
     margin-right: 4px;
-    color: #ffeb3b; /* Yellow star */
+    color: #ffeb3b;
 }
 
 .cost-for-two {

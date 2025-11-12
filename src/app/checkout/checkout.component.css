@@ -1,16 +1,8 @@
-/* --- Color and Value Definitions (Inline) --- */
-/* Orange Color: #f97316 */
-/* Dark Orange: #e06d15 */
-/* Shadow: 0 4px 10px rgba(0, 0, 0, 0.1) */
-/* Focus Shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.25) */
-
-/* --- Base Styles --- */
 .page-wrap {
     min-height: 100vh;
 }
 
 .bg-subtle {
-    /* Subtle background: hsl(220 13% 98%) */
     background: linear-gradient(180deg, #ffffff, hsl(220 13% 98%));
     padding: 30px 0;
 }
@@ -21,7 +13,6 @@
     padding: 0 15px;
 }
 
-/* --- Header & Back Link --- */
 .checkout-header {
     display: flex;
     align-items: center;
@@ -32,14 +23,14 @@
 .back-link {
     display: inline-flex;
     align-items: center;
-    color: #f97316; /* Orange */
+    color: #f97316;
     text-decoration: none;
     font-weight: 600;
     transition: color 0.2s ease;
 }
 
 .back-link:hover {
-    color: #212529; /* Dark text */
+    color: #212529;
 }
 
 .page-title {
@@ -49,7 +40,6 @@
     margin: 0;
 }
 
-/* --- Main Layout Grid --- */
 .main-layout {
     display: flex;
     gap: 30px;
@@ -64,12 +54,11 @@
     min-width: 350px;
 }
 
-/* --- Card Styles (Shadow & Radius Applied) --- */
 .checkout-card,
 .summary-card {
     background-color: #fff;
-    border-radius: 10px; /* 10px radius */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Visible Shadow */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     border: 1px solid #e0e0e0;
     padding: 2rem;
     margin-bottom: 1.5rem;
@@ -87,14 +76,14 @@
     margin-bottom: 1.5rem;
 }
 
-/* --- Form Styles (Focus & Validation Overrides) --- */
 .form-row {
     display: flex;
     gap: 1.5rem;
     margin-bottom: 1rem;
 }
 
-.form-group-half, .form-group-third {
+.form-group-half,
+.form-group-third {
     flex: 1;
     margin-bottom: 0.5rem;
 }
@@ -124,16 +113,14 @@
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
-/* Focus: Uses primary orange color */
 .form-input:focus {
-    border-color: #f97316; /* Orange */
-    box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.25); /* Light orange focus shadow */
+    border-color: #f97316;
+    box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.25);
     outline: 0;
 }
 
-/* Validation: Ensures error is red and not blue */
 .form-input.is-invalid {
-    border-color: #dc3545 !important; 
+    border-color: #dc3545 !important;
 }
 
 .form-select-styled {
@@ -154,7 +141,6 @@
     color: #dc3545;
 }
 
-/* --- Order Summary Styles --- */
 .summary-header {
     display: flex;
     justify-content: space-between;
@@ -165,22 +151,20 @@
 .summary-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #f97316; /* Orange color */
+    color: #f97316;
     margin: 0;
 }
 
-/* Badge: Uses primary orange color */
 .badge-count {
     padding: 0.3em 0.7em;
     font-size: 0.85rem;
     font-weight: 700;
     line-height: 1;
     color: #fff;
-    background-color: #f97316; /* Orange */
+    background-color: #f97316;
     border-radius: 50rem;
 }
 
-/* Item List in Summary */
 .cart-items-list-summary {
     margin-bottom: 1.5rem;
     padding-bottom: 1rem;
@@ -200,10 +184,9 @@
 
 .item-price-summary {
     font-weight: 600;
-    color: #212529; /* Dark text */
+    color: #212529;
 }
 
-/* Charges and Totals */
 .charges-summary {
     margin-bottom: 1.5rem;
 }
@@ -216,16 +199,16 @@
 }
 
 .summary-label {
-    color: #71717a; /* Muted text */
+    color: #71717a;
 }
 
 .summary-value {
     font-weight: 500;
-    color: #212529; /* Dark text */
+    color: #212529;
 }
 
 .summary-value-success {
-    color: #16a34a; 
+    color: #16a34a;
     font-weight: 600;
 }
 
@@ -250,14 +233,13 @@
     color: #212529;
 }
 
-/* Pay Button & Secure Info */
 .pay-button {
     width: 100%;
     padding: 1rem 1.25rem;
-    background-color: #f97316; /* Orange */
+    background-color: #f97316;
     color: #fff;
     border: none;
-    border-radius: 10px; /* 10px radius on button */
+    border-radius: 10px;
     font-size: 1.1rem;
     font-weight: 600;
     cursor: pointer;
@@ -266,11 +248,11 @@
     justify-content: center;
     gap: 0.75rem;
     transition: transform 0.3s ease-in-out, background-color 0.2s ease;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Shadow on button */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 .pay-button:hover:not(:disabled) {
-    background-color: #e06d15; /* Dark Orange */
+    background-color: #e06d15;
     transform: scale(1.03);
 }
 
@@ -286,7 +268,7 @@
     justify-content: center;
     gap: 0.5rem;
     font-size: 0.8rem;
-    color: #71717a; /* Muted text */
+    color: #71717a;
     text-align: center;
     margin-top: 1rem;
 }
@@ -295,9 +277,46 @@
     color: #71717a;
 }
 
-/* Remove spin buttons from number input */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+
+.snackbar {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    left: auto;
+    transform: none;
+    background-color: #f97316;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    animation: fadeInOut 3s ease-in-out;
+}
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    90% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
 }

@@ -1,8 +1,8 @@
 <app-navbar></app-navbar>
 
-<div class="container py-5 position-relative"> <!-- Added position-relative for button placement -->
+<div class="container py-5 position-relative"> 
 
-  <!-- NEW: Back to Restaurants Button -->
+  
   <div class="menu-header">
     <a routerLink="/restaurant" class="back-link">
       <i class="bi bi-arrow-left"></i> &nbsp; Back to Restaurant
@@ -11,7 +11,7 @@
   </div>
 
 
-  <!-- Page Title & Tagline -->
+  
   <header class="text-center mb-5">
     <h2 class="display-4 fw-bolder mb-2 menu-title">{{restaurantName}}</h2>
     <p class="lead text-muted menu-tagline">
@@ -19,17 +19,17 @@
     </p>
   </header>
 
-  <!-- Menu Items Grid -->
+  
   <div *ngIf="menuItems.length; else noItems" class="row g-5 justify-content-center">
     <div class="col-sm-10 col-md-6 col-lg-4" *ngFor="let item of menuItems; trackBy: trackByItemId">
       <div class="menu-card h-100 shadow-lg border-0 bg-white">
 
-        <!-- Item Image -->
+        
         <div class="card-img-wrapper">
           <img [src]="item.image_url" class="card-img-top" alt="{{ item.name }}" />
         </div>
 
-        <!-- Item Details -->
+        
         <div class="card-body p-4 d-flex flex-column">
           <h4 class="card-title fw-bold text-truncate">{{ item.name }}</h4>
 
@@ -37,7 +37,7 @@
             <span class="item-price fw-bolder">₹{{ item.price }}</span>
           </div>
 
-          <!-- Add to Cart Button -->
+          
           <button class="btn btn-primary btn-add-to-cart w-100 mt-auto" (click)="addToCart(item)">
             <i class="bi bi-basket me-2"></i> Add to Cart
           </button>
@@ -46,7 +46,7 @@
     </div>
   </div>
 
-  <!-- No Items Message -->
+  
   <ng-template #noItems>
     <div class="text-center mt-5 p-5 border rounded-3 bg-light">
       <h4 class="text-danger mb-3">Menu Unavailable</h4>
@@ -55,7 +55,7 @@
     </div>
   </ng-template>
 
-  <!-- Proceed to Cart Button -->
+  
   <div class="text-center mt-5 pt-3">
     <button class="btn btn-lg btn-secondary px-5 py-3 rounded-pill proceed-btn" (click)="proceedToCart()">
       Proceed to Cart <i class="bi bi-arrow-right-circle-fill me-2"></i>

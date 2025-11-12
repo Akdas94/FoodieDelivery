@@ -1,6 +1,5 @@
 import { Cartitem } from './cart.model';
 
-// Order model definition
 export interface Order {
     id?: number;
     orderID: number;

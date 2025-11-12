@@ -1,12 +1,3 @@
-// import { CanActivateFn } from '@angular/router';
-
-// export const authGuard: CanActivateFn = (route, state) => {
-//   return true;
-// };
-
-
-
-
 import { Injectable } from "@angular/core";
 import { CanActivate, Router } from "@angular/router";
 import { AuthService } from "./auth.service";
@@ -16,7 +7,8 @@ export class authGuard implements CanActivate {
   constructor(private auth: AuthService, private router: Router) {}
 
   canActivate(): boolean {
-    //for customer
+
+    // Check if user is authenticated
     if (this.auth.isAuthenticated()) {
       return true;
     } else {
@@ -24,7 +16,7 @@ export class authGuard implements CanActivate {
       return false;
     }
     
-    //for restaurant
+    // Check if restaurant user is authenticated
     if (this.auth.restisAuthenticated()) {
       return true;
     } else {

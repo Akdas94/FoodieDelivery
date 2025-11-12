@@ -4,11 +4,11 @@
                     ← Back to Agent List
                 </button>
     </div>
-        <!-- 👋 Welcome Header -->
+        
     <h3 class="mb-4 text-center">Welcome {{ agent.name }}</h3>
-        <!-- 🔄 Two-Column Layout -->
+        
     <div class="row mb-4" style="min-height: 320px;">
-                <!-- 🧍 Personal Details -->
+                
         <div class="col-md-6">
             <div class="card p-3 shadow-sm h-100">  
                 <h5 class="mb-3">👤 Personal Details</h5>
@@ -20,7 +20,7 @@
                 <p><strong>Total Earnings : </strong> ₹{{ agent.totalEarning }}</p>
             </div>
         </div>
-                <!-- 📦 Current Delivery -->
+                
         <div class="col-md-6">
             <div class="card p-3 shadow-sm h-100">  
                 <h5 class="mb-3">🚚 Current Delivery</h5>
@@ -30,7 +30,7 @@
                     <p><strong>Total : </strong> ₹{{ currentOrder.totalAmount }}</p>
                     <p><strong>Status : </strong> {{ currentOrder.status }}</p>
                     <button class="btn btn-sm btn-success mt-2" (click)="markAsDelivered(currentOrder)" *ngIf="currentOrder"> Mark as Delivered </button>
-                                        <!-- 🎉 Delivery Animation -->
+                                        
                     <div *ngIf="deliveryConfirmed"
                         class="mt-4 text-success delivery-success-animation">
                                                 <i class="bi bi-check-circle-fill success-icon"></i>
@@ -46,7 +46,6 @@
             </div>      
         </div>
     </div>
-        <!-- 📊 Summary Stats -->
         
     <div class="row text-center">
         <div class="col-md-4 stat-box">💰 Today’s Earnings: ₹{{ agent.todayEarning }}</div>

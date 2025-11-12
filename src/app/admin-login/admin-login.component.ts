@@ -25,6 +25,7 @@ export class AdminLoginComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    // Initialize the reactive form
     this.restLoginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
@@ -34,33 +35,39 @@ export class AdminLoginComponent implements OnInit {
     const registerBtn = document.getElementById('register') as HTMLButtonElement;
     const loginBtn = document.getElementById('login') as HTMLButtonElement;
 
+    // Toggle between login and register views
     if (registerBtn && container) {
       registerBtn.addEventListener('click', () => {
         container.classList.add('active');
       });
     }
 
+    // Toggle back to login view
     if (loginBtn && container) {
       loginBtn.addEventListener('click', () => {
         container.classList.remove('active');
       });
     }
 
+    // Get redirect URL from query parameters if available
     this.route.queryParams.subscribe(params => {
       this.redirectUrl = '/admin-dashboard';
     });
   }
+
+  // Handle form submission for admin login
   onLoginSuccess(): void {
     if (this.restLoginForm.invalid) return;
 
     const { email, password } = this.restLoginForm.value;
-    // Hardcoded admin credentials for demonstration purposes
+    
     const Admin1: Admin = {
       aName: 'Admin',
       aEmail: 'admin@gmail.com',
       password: 'admin123'
     };
 
+    // Validate admin credentials
     if (email === Admin1.aEmail && password === Admin1.password) {
       this.message = 'Login successful!';
       this.authService.adminLogin(Admin1);

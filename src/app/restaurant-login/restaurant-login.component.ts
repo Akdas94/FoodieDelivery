@@ -27,6 +27,7 @@ export class RestaurantLoginComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    // Initialize restaurant login form with validators
     this.restLoginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
@@ -36,32 +37,37 @@ export class RestaurantLoginComponent implements OnInit {
     const registerBtn = document.getElementById('register') as HTMLButtonElement;
     const loginBtn = document.getElementById('login') as HTMLButtonElement;
 
+    // Toggle to registration form
     if (registerBtn && container) {
       registerBtn.addEventListener('click', () => {
         container.classList.add('active');
       });
     }
 
+    // Toggle to login form
     if (loginBtn && container) {
       loginBtn.addEventListener('click', () => {
         container.classList.remove('active');
       });
     }
 
+    // Get redirect URL from query parameters
     this.route.queryParams.subscribe(params => {
       this.redirectUrl = '/restaurantDashboard';
     });
   }
 
+  // Handle restaurant login success
   onLoginSuccess(): void {
     if (this.restLoginForm.invalid) return;
 
     const { email, password } = this.restLoginForm.value;
 
+    // Call service to get restaurant users
     this.restaurantOService.getCustomers(email, password).subscribe((restaurant: restaurantUsers) => {
-  
-
       let matchedRestUser: boolean = false;
+
+      // Check for matching restaurant user
       if(restaurant.email === email && restaurant.password === password){
         matchedRestUser = true;
         if(restaurant.id)
@@ -69,6 +75,7 @@ export class RestaurantLoginComponent implements OnInit {
         localStorage.setItem('restaurantName', restaurant.name?.toString());
       }
 
+      // Handle login result
       if (matchedRestUser) {
         this.message = 'Login successful!';
         this.router.navigate([this.redirectUrl]);

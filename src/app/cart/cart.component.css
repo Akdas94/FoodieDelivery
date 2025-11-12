@@ -1,13 +1,3 @@
-/* --- Color and Value Definitions (Inline) --- */
-/* Primary Orange: #f97316 */
-/* Dark Orange: #e06d15 */
-/* Text Dark: #212529 */
-/* Text Muted: #71717a */
-/* Subtle Background: hsl(220 13% 98%) */
-/* Card Radius: 10px */
-/* Card Shadow: 0 4px 10px rgba(0, 0, 0, 0.1) */
-
-/* --- Layout and Page Wrapper (Matching Checkout) --- */
 .page-wrap {
     min-height: 100vh;
 }
@@ -32,7 +22,6 @@
     min-width: 350px;
 }
 
-/* --- Header & Back Link (Matching Checkout) --- */
 .checkout-header {
     display: flex;
     align-items: center;
@@ -50,21 +39,20 @@
 .back-link:hover {
     color: #212529;
 }
-.page-title { /* Renamed from checkout-title for consistency */
+.page-title { 
     font-size: 2rem;
     font-weight: 800;
     color: #212529;
     margin: 0;
 }
 
-/* --- Empty Cart Styles --- */
 .card-title-lg {
     font-size: 1.5rem;
     font-weight: 700;
     color: #212529;
     margin-bottom: 1.5rem;
 }
-.btn-primary-main { /* New class for primary button matching overall design */
+.btn-primary-main { 
     background-color: #f97316; 
     color: #fff;
     padding: 0.75rem 1.5rem;
@@ -79,13 +67,11 @@
 }
 
 
-/* --- Cart Items List --- */
 .cart-items-scroll {
     max-height: 75vh;
     overflow-y: auto;
     padding-right: 15px;
 }
-/* Individual Item Card Styling (New clean card style) */
 .cart-item-card {
     background-color: #fff;
     border-radius: 10px;
@@ -93,7 +79,7 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     margin-bottom: 1.25rem;
     transition: transform 0.2s ease;
-    padding: 10px; /* Padding for the inner row content */
+    padding: 10px;
 }
 .cart-item-card:hover {
     transform: translateY(-2px);
@@ -132,7 +118,7 @@
 .item-total-price {
     font-weight: 700;
     font-size: 1.15rem;
-    color: #f97316; /* Orange total price */
+    color: #f97316;
 }
 
 .item-restaurant-name {
@@ -155,10 +141,9 @@
 
 .item-current-price {
     font-weight: 700;
-    color: #16a34a; /* Success green for the current price */
+    color: #16a34a;
 }
 
-/* Quantity Controls */
 .quantity-controls {
     display: flex;
     align-items: center;
@@ -169,7 +154,7 @@
     width: 30px;
     height: 30px;
     border-radius: 8px;
-    background-color: #f1f5f9; /* Light background */
+    background-color: #f1f5f9;
     border: 1px solid #e2e8f0;
     color: #212529;
     font-size: 1.1rem;
@@ -196,7 +181,6 @@
     color: #212529;
 }
 
-/* Remove Button */
 .remove-btn {
     background: none;
     border: none;
@@ -212,7 +196,6 @@
 }
 
 
-/* --- Order Summary Card (Matching Checkout Card) --- */
 .cart-summary-card {
     background-color: #fff;
     border-radius: 10px;
@@ -253,7 +236,6 @@
     border-radius: 50rem;
 }
 
-/* Charges Section */
 .charges-summary {
     margin-bottom: 1.5rem;
 }
@@ -279,7 +261,6 @@
     font-weight: 600;
 }
 
-/* Total Line */
 .total-line {
     display: flex;
     justify-content: space-between;
@@ -306,7 +287,6 @@
 }
 
 
-/* --- Action Buttons (Matching Checkout Pay Button) --- */
 .move-checkout {
     width: 100%;
     padding: 1rem 1.25rem;

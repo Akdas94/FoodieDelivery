@@ -1,6 +1,6 @@
 export interface Cartitem {
   cartItemId: number;
-  menuItemId: number; // renamed from itemID
+  menuItemId: number; 
   name: string;
   price: number;
   quantity: number;

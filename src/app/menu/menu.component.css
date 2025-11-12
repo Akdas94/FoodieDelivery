@@ -1,9 +1,7 @@
-/* --- Global Styles --- */
 .container {
-  max-width: 1280px; /* Slightly wider container */
+  max-width: 1280px;
 }
 
-/* --- Menu Header --- */
 .menu-header {
     display: flex;
     align-items: center;
@@ -11,7 +9,7 @@
     margin-bottom: 2.5rem;
 }
 
-.page-title { /* Renamed from checkout-title for consistency */
+.page-title { 
     font-size: 2rem;
     font-weight: 800;
     color: #212529;
@@ -21,7 +19,7 @@
 .back-link {
     display: inline-flex;
     align-items: center;
-    color: #f97316; /* Orange */
+    color: #f97316;
     text-decoration: none;
     font-weight: 600;
     transition: color 0.2s ease;
@@ -31,28 +29,24 @@
     color: #212529; 
 }
 
-/* --- Fixed Bottom Bar (NEW) --- */
 .fixed-bottom-bar {
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  background-color: white; /* Match the background */
-  z-index: 999; /* Ensure it stays above everything but the snackbar */
+  background-color: white;
+  z-index: 999;
   border-top: 1px solid #eee;
 }
 
-/* Add padding to the bottom of the main content so it doesn't get hidden behind the fixed bar */
 .container.py-5 {
-  padding-bottom: 8rem !important; /* Increased padding to accommodate the fixed bar height */
+  padding-bottom: 8rem !important;
 }
 
-/* --- Back Button Style --- */
 .back-btn {
-  /* Position absolute relative to the container */
   position: absolute;
-  top: 40px; /* Adjusting for py-5 spacing */
-  left: 0; /* Aligning with the container edge */
+  top: 40px;
+  left: 0;
   z-index: 10;
   border-radius: 50rem;
   font-weight: 500;
@@ -61,7 +55,7 @@
   border-color: #ddd;
   background-color: #fff;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Soft shadow */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
 }
 
 .back-btn:hover {
@@ -71,10 +65,9 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* --- Header & Title Styles --- */
 .menu-title {
-  color: #333; /* Darker, more prominent title */
-  font-family: 'Georgia', serif; /* A classic, culinary font style */
+  color: #333;
+  font-family: 'Georgia', serif;
   letter-spacing: 1px;
 }
 
@@ -83,23 +76,21 @@
   color: #777;
 }
 
-/* --- Menu Card Redesign --- */
 .menu-card {
   border-radius: 15px;
-  overflow: hidden; /* Ensures image and body stay within rounded card */
+  overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
-  border: 1px solid #eee; /* Subtle border */
+  border: 1px solid #eee;
 }
 
 .menu-card:hover {
-  transform: translateY(-8px); /* Deeper lift on hover */
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); /* More pronounced shadow */
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* --- Image Styling (Decreased height for smaller card size) --- */
 .card-img-wrapper {
-  height: 200px; /* Slightly shorter image */
+  height: 200px;
   overflow: hidden;
 }
 
@@ -111,17 +102,16 @@
 }
 
 .menu-card:hover .card-img-top {
-  transform: scale(1.05); /* Subtle zoom effect on hover */
+  transform: scale(1.05);
 }
 
-/* --- Card Body & Typography --- */
 .card-body {
   background-color: #ffffff;
 }
 
 .card-title {
   font-size: 1.35rem;
-  color: #d9534f; /* A warm, appetite-inducing color */
+  color: #d9534f;
   margin-bottom: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -133,9 +123,8 @@
   color: #333;
 }
 
-/* --- Buttons --- */
 .btn-add-to-cart {
-  background-color: #f0ad4e; /* Warm, inviting orange/gold */
+  background-color: #f0ad4e;
   border-color: #f0ad4e;
   font-weight: 600;
   transition: all 0.2s ease;
@@ -147,7 +136,7 @@
 }
 
 .proceed-btn {
-  background-color: #f0ad4e; /* Secondary color for cart */
+  background-color: #f0ad4e;
   border-color: #f0ad4e;
   color: white;
   transition: all 0.2s ease;
@@ -158,13 +147,11 @@
   border-color: #ec971f;
 }
 
-/* --- Responsive Adjustments --- */
 @media (max-width: 992px) {
   .card-img-wrapper {
-    height: 180px; /* Further reduction on smaller screens */
+    height: 180px;
   }
   
-  /* On smaller screens, make the back button flow naturally */
   .back-btn {
     position: static;
     margin-bottom: 20px;
@@ -172,7 +159,6 @@
     width: auto;
   }
   
-  /* Adjust padding for mobile to accommodate the smaller screen and fixed bar */
   .container.py-5 {
     padding-bottom: 7rem !important; 
   }
@@ -180,7 +166,7 @@
 
 @media (max-width: 576px) {
   .card-img-wrapper {
-    height: 160px; /* Smallest size on mobile */
+    height: 160px;
   }
   .menu-title {
     font-size: 2.5rem;
@@ -191,19 +177,18 @@
 }
 
 
-/* --- Snackbar --- */
 .snackbar {
   position: fixed;
-  top: 200px; /* Changed from bottom to top */
-  right: 20px; /* Moved to the right corner */
-  left: auto; /* Ensure left is not set */
-  transform: none; /* Removed horizontal centering transform */
-  background-color: #f97316; /* Updated color to orange */
+  top: 200px;
+  right: 20px;
+  left: auto;
+  transform: none;
+  background-color: #f97316;
   color: #fff;
   padding: 12px 24px;
   border-radius: 24px;
   font-size: 0.95rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Adjusted shadow for general appeal */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   z-index: 1000;
   animation: fadeInOut 3s ease-in-out;
 }
@@ -211,11 +196,11 @@
 @keyframes fadeInOut {
   0% {
     opacity: 0;
-    transform: translateX(-20px); /* Starts 20px above (moves down) */
+    transform: translateX(-20px);
   }
   10% {
     opacity: 1;
-    transform: translateX(0); /* Final position */
+    transform: translateX(0);
   }
   90% {
     opacity: 1;
@@ -223,6 +208,6 @@
   }
   100% {
     opacity: 0;
-    transform: translateX(-20px); /* Leaves 20px above (moves up) */
+    transform: translateX(-20px);
   }
 }

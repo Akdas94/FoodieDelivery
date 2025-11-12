@@ -10,17 +10,21 @@ import { restaurantUsers } from '../restaurantUsers';
   templateUrl: './restaurant-signup.component.html',
   styleUrls: ['./restaurant-signup.component.css'],
   standalone: false
-  // imports: [ReactiveFormsModule, CommonModule, NgIf, RouterModule],
+
 })
 export class RestaurantSignupComponent implements OnInit {
+  // Restaurant signup form
   signupForm!: FormGroup;
   submitted = false;
   message = '';
   termsAccepted = false;
+  snackbarMessage = '';
+  showSnackbar = false;
 
   constructor(private fb: FormBuilder, private restaurantsService: RestaurantService, private route: Router) { }
 
   ngOnInit(): void {
+    // Initialize signup form with validators
     this.signupForm = this.fb.group({
       name: ['', [Validators.required]],
       owner_name: ['', [Validators.required]],
@@ -35,10 +39,12 @@ export class RestaurantSignupComponent implements OnInit {
 
   }
 
+  // Getter for easy access to form fields
   get f() {
     return this.signupForm.controls;
   }
 
+  // Handle form submission
   onSubmit(): void {
     this.submitted = true;
 
@@ -46,20 +52,24 @@ export class RestaurantSignupComponent implements OnInit {
 
     const newUser: restaurantUsers = this.signupForm.value;
 
+    // Call service to sign up new restaurant user
     this.restaurantsService.signUp(newUser).subscribe({
       next: () => {
-        alert('Customer signed up successfully!');
-        this.message = 'Customer signed up successfully!';
+        this.snackbarMessage = 'Restaurant signed up successfully!';
+        this.showSnackbar = true;
+        setTimeout(() => this.showSnackbar = false, 5000);
         this.signupForm.reset();
         this.termsAccepted = false;
         this.submitted = false;
       },
       error: () => {
-        alert('Signup failed. Please try again!');
+        this.snackbarMessage = 'Signup failed. Please try again!';
+        this.showSnackbar = true;
+        setTimeout(() => this.showSnackbar = false, 5000);
         this.message = 'Signup failed. Please try again!';
       }
     });
 
-    this.route.navigate(['/restaurantLogin']);
+    setTimeout(() => this.route.navigate(['/restaurantLogin']), 3000);
   }
 }

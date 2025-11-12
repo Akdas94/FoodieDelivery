@@ -11,6 +11,7 @@ import { restaurantUsers } from '../restaurantUsers';
 })
 export class RestaurantNavbarComponent {
   r: any;
+  currRestUser: any;
   
   constructor(private router: Router, private authService: AuthService) { }
 
@@ -19,8 +20,11 @@ export class RestaurantNavbarComponent {
     this.r = this.authService.getCurrentRestUser();
   }
   
+  // Handle restaurant logout
   restaurantLogout() {
     this.authService.restLogout();
+    localStorage.removeItem('restaurantId');
+    localStorage.removeItem('restaurantName');
     this.router.navigate(['/restaurantLogin']);
   }
 }

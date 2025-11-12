@@ -3,9 +3,6 @@ import { AdminService } from '../admin.service';
 import { Orders } from '../models/orders';
 import { DeliveryAgent } from '../models/delivery-agent';
 
-/**
- * Expected response interface for the agent assignment API call.
- */
 interface AgentAssignmentResponse {
     success: string;
     message: string;
@@ -22,19 +19,16 @@ interface AgentAssignmentResponse {
 
 export class AdminOrdersComponent implements OnInit {
 
-    // UI State for success banner
     assignmentBanner = {
         show: false,
         agentName: '',
         orderID: 0
     };
 
-    // Loading/Error State
     isLoading: boolean = true;
     error: string | null = null;
     agentError: string | null = null;
 
-    // Data State
     activeTab: 'placed' | 'assigned' | 'delivered' = 'placed';
 
     orders: Orders[] = [];
@@ -44,37 +38,22 @@ export class AdminOrdersComponent implements OnInit {
     assignedOrders: Orders[] = [];
     deliveredOrders: Orders[] = [];
 
-    // Interaction State
     availableAgents: DeliveryAgent[] = [];
     selectedAgent: { [orderID: number]: DeliveryAgent | null } = {};
     isAssigning: { [orderId: number]: boolean } = {};
 
-    /**
-     * @param {AdminService} adminService - Service to handle order and agent data operations.
-     */
     constructor(private adminService: AdminService) { }
 
-    /**
-     * Lifecycle hook that is called after data-bound properties are initialized.
-     * Fetches all necessary data (orders and agents) on component initialization.
-     */
     ngOnInit(): void {
         this.fetchAllData();
     }
 
-    /**
-     * Sets the active order tab, triggering a change in the displayed list.
-     * @param {'placed' | 'assigned' | 'delivered'} tab - The tab to activate.
-     */
+    // Switch active tab
     setActiveTab(tab: 'placed' | 'assigned' | 'delivered'): void {
         this.activeTab = tab;
     }
 
-    /**
-     * Returns the appropriate list of orders based on the active tab.
-     * @param {'placed' | 'assigned' | 'delivered'} tab - The current active tab.
-     * @returns {Orders[]} The array of orders corresponding to the tab.
-     */
+    // Get orders for the current tab
     getOrdersForTab(tab: 'placed' | 'assigned' | 'delivered'): Orders[] {
         switch (tab) {
             case 'placed':
@@ -88,11 +67,7 @@ export class AdminOrdersComponent implements OnInit {
         }
     }
 
-    /**
-     * Determines the Tailwind CSS color class (e.g., 'warning', 'primary', 'success') based on order status.
-     * @param {string} status - The raw order status string.
-     * @returns {string} The corresponding color class name.
-     */
+    // Get Bootstrap color class based on order status
     getStatusColor(status: string): string {
         switch (this.normalizeStatus(status)) {
             case 'placed': 
@@ -105,19 +80,12 @@ export class AdminOrdersComponent implements OnInit {
         }
     }
 
-    /**
-     * Normalizes status strings by trimming, lowercasing, and replacing underscores with spaces.
-     * @param {string | undefined} s - The status string to normalize.
-     * @returns {string} The normalized status string.
-     */
+    // Normalize status strings for consistent comparison
     private normalizeStatus(s?: string): string {
         return (s || '').toString().trim().toLowerCase().replace(/_/g, ' ');
     }
 
-    /**
-     * Fetches all orders and available agents from the backend APIs concurrently.
-     * Updates the component state and handles loading/error states.
-     */
+    // Fetch all orders and available agents
     private fetchAllData(): void {
         this.isLoading = true;
         this.error = null;
@@ -137,10 +105,9 @@ export class AdminOrdersComponent implements OnInit {
             }
         });
 
-        // Fetch only available agents for the assignment dropdown
+        // Fetch available agents
         this.adminService.getAvailableAgents().subscribe({
             next: (data: DeliveryAgent[]) => {
-                // Populate agents list with only 'available' agents
                 this.availableAgents = data.filter(a => this.normalizeStatus(a.status) === 'available');
                 this.agentError = null;
             },
@@ -151,11 +118,7 @@ export class AdminOrdersComponent implements OnInit {
         });
     }
 
-    /**
-     * Filters the raw list of orders into separate lists (placed, assigned, delivered)
-     * and sorts them by order date (most recent first).
-     * @param {Orders[]} data - The raw list of all orders.
-     */
+    // Filter and sort orders into categories
     private filterAndSortOrders(data: Orders[]): void {
         const sortFn = (a: Orders, b: Orders) => new Date(b.orderDate as string | Date).getTime() - new Date(a.orderDate as string | Date).getTime();
 
@@ -172,11 +135,7 @@ export class AdminOrdersComponent implements OnInit {
             .sort(sortFn);
     }
 
-    /**
-     * Initiates the API call to assign a selected agent to a specific order.
-     * Handles loading state and triggers a full data refresh upon success.
-     * @param {number} orderID - The ID of the order to assign.
-     */
+    // Assign selected agent to the order
     assignAgent(orderID: number): void {
         const selectedAgent = this.selectedAgent[orderID];
         const order = this.orders.find(o => o.orderID === orderID);
@@ -186,8 +145,8 @@ export class AdminOrdersComponent implements OnInit {
             return;
         }
 
-        this.isAssigning[orderID] = true; // Start loading state
-        this.error = null; // Clear previous errors
+        this.isAssigning[orderID] = true; 
+        this.error = null; 
 
         const assignmentPayload = {
             orderId: orderID,
@@ -196,7 +155,6 @@ export class AdminOrdersComponent implements OnInit {
 
         this.adminService.assignAgent(assignmentPayload.orderId, assignmentPayload.agentsId).subscribe({
             next: (response: any) => {
-                // Refresh all data to get the authoritative, updated state from the server
                 this.fetchAllData();
 
                 this.showAssignmentSuccess(orderID, response.agentName || selectedAgent.name || 'Unknown Agent');
@@ -204,20 +162,14 @@ export class AdminOrdersComponent implements OnInit {
             },
             error: (err) => {
                 console.error('Assignment failed:', err);
-                // Display user-friendly error message
                 this.error = `Failed to assign agent to Order #${orderID}. Error: ${err.message || 'Server connection failed.'}`;
                 this.isAssigning[orderID] = false;
             }
         });
     }
 
-    /**
-     * Displays the success banner for a brief period after a successful agent assignment.
-     * @param {number} orderID - The ID of the order that was assigned.
-     * @param {string} agentName - The name of the agent assigned.
-     */
+    // Show assignment success banner
     private showAssignmentSuccess(orderID: number, agentName: string): void {
-        // Clear the dropdown selection for this order
         this.selectedAgent[orderID] = null;
 
         this.assignmentBanner = {
@@ -226,7 +178,6 @@ export class AdminOrdersComponent implements OnInit {
             orderID: orderID
         };
 
-        // Hide the banner after 4 seconds
         setTimeout(() => {
             this.assignmentBanner.show = false;
         }, 4000);

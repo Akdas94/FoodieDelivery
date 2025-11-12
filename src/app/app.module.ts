@@ -29,6 +29,7 @@ import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { HelpPageComponent } from './help-page/help-page.component';
 import { AboutUsComponent } from './about-us/about-us.component';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 
 @NgModule({
@@ -65,7 +66,8 @@ import { AboutUsComponent } from './about-us/about-us.component';
     RouterModule,
     FormsModule,
     ReactiveFormsModule,
-    HttpClientModule
+    HttpClientModule,
+    MatSnackBarModule
 
   ],
   providers: [],

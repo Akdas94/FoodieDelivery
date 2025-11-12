@@ -8,16 +8,16 @@
             <div class="card profile-card h-100 shadow-sm border-0" (click)="viewAgent(agent.id)"
                 style="cursor: pointer;">
                 <div class="card-body text-center">
-                    <!-- 🧑 Avatar -->
+                    
                     <img [src]="'https://ui-avatars.com/api/?name=' + agent.name + '&background=random&color=fff'"
                         alt="Avatar" class="rounded-circle mb-3" width="60" height="60">
 
-                    <!-- 🧾 Agent Info -->
+                    
                     <h5 class="card-title">{{ agent.name }}</h5>
                     <p class="text-muted">{{ agent.agentID }}</p>
                     <p><strong>Phone : </strong> {{ agent.phone || '—' }}</p>
 
-                    <!-- 🔄 Status Badge (FIXED: Added .toLowerCase() for case-insensitive matching) -->
+                    
                     <p>
                         <strong>Status : </strong>
                         <span class="badge" [ngClass]="{
@@ -27,7 +27,7 @@
                     </p>
                     <hr>
 
-                    <!-- 📦 Delivery Info -->
+                    
                     <p><strong>Current Order : </strong> {{ agent.currentOrderID || 'None' }}</p>
                     <p><strong>Today’s Earnings : </strong> ₹{{ agent.todayEarning || 0 }}</p>
                     <p><strong>Total Deliveries : </strong> {{ agent.totalDeliveries || 0 }}</p>

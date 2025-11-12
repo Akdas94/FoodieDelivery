@@ -1,36 +1,7 @@
-// import { Injectable } from '@angular/core';
-// import { HttpClient } from '@angular/common/http';
-// import { Observable } from 'rxjs';
-// import { User } from './user';
-
-// @Injectable({
-//   providedIn: 'root',
-// })
-// export class UserService {
-//   private apiUrl = 'http://localhost:3000/customers';
-
-//   constructor(private http: HttpClient) { }
-
-//   // Insert a new customer
-//   signUp(user: User): Observable<User> {
-//     return this.http.post<User>(this.apiUrl, user);
-//   }
-
-//   // Get all customers
-//   getCustomers(): Observable<User[]> {
-//     return this.http.get<User[]>(this.apiUrl);
-//   }
-
-//   updateCustomer(id: number, user: User): Observable<User> {
-//     return this.http.put<User>(`${this.apiUrl}/${id}`, user);
-//   }
-
-// }
-
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators'; // ✅ Correct import
+import { tap } from 'rxjs/operators'; 
 import { User } from './user';
 
 @Injectable({
@@ -42,25 +13,19 @@ export class UserService {
 
   constructor(private http: HttpClient) { }
 
-  // signUp(user: User): Observable<User> {
-  //   return this.http.post<User>(`${this.apiUrl}/auth/register`,  user, { responseType: 'text' as 'json' });
-  // }
-
+  // User registration
   signUp(user: User): Observable<string> {
     return this.http.post(`${this.apiUrl}/auth/register`, user, {
       responseType: 'text' as const
     });
   }
 
-
-
-
+  // Fetch all customers
   getCustomers(): Observable<User[]> {
     return this.http.get<User[]>(`${this.apiUrl}/getCustomerData`);
   }
 
-
-  // Connected to backend
+  // User login
   login(email: string, password: string): Observable<any> {
     return this.http.post<any>(this.loginUrl, { email, password }).pipe(
       tap((response: any) => {
@@ -71,19 +36,21 @@ export class UserService {
     );
   }
 
+  // Update customer details
   updateCustomer(user: User): Observable<string> {
     const token = this.getToken();
     const headers = {
       Authorization: `Bearer ${token}`
     };
 
+    // Make PUT request to update user details
     return this.http.put(`${this.apiUrl}/auth/update`, user, {
       headers,
       responseType: 'text' as const
     });
   }
 
-
+  // Retrieve JWT token from local storage
   getToken(): string | null {
     return localStorage.getItem('jwtToken');
   }

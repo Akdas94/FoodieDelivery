@@ -19,40 +19,31 @@ export class AgentDashboardComponent implements OnInit {
 
   private backendBaseUrl1 = 'http://localhost:8082/api/auth/admin';
   private backendBaseUrl2 = 'http://localhost:8082/api/auth/orders';
-
-  /**
-   * @param {ActivatedRoute} route - The active route service for accessing parameters.
-   * @param {HttpClient} http - The HTTP client for making API requests.
-   * @param {Router} router - The router service for navigation.
-   */
+  
   constructor(
     private route: ActivatedRoute,
     private http: HttpClient,
     private router: Router
   ) { }
 
-  /**
-   * Lifecycle hook to initialize the component.
-   * Fetches the agent details based on the route ID and loads the current assigned order, if any.
-   */
   ngOnInit(): void {
     const agentId = this.route.snapshot.paramMap.get('id');
     if (!agentId) return;
 
-    // Use Spring backend endpoint for agent details
-    this.http.get<DeliveryAgent>(`${this.backendBaseUrl1}/delivery-agents/${agentId}`).subscribe(agentData => { // required url : http://localhost:8082/api/auth/admin/delivery-agents
+    // Fetch agent details
+    this.http.get<DeliveryAgent>(`${this.backendBaseUrl1}/delivery-agents/${agentId}`).subscribe(agentData => { 
       if (!agentData) return;
       this.agent = agentData;
 
       if (this.agent.currentOrderID) {
-        // Fetch order details from Spring endpoint
-        this.http.get<any>(`${this.backendBaseUrl2}/admin/${this.agent.currentOrderID}`).subscribe(orderData => { // required url : http://localhost:8082/api/auth/orders/admin
+        
+        this.http.get<any>(`${this.backendBaseUrl2}/admin/${this.agent.currentOrderID}`).subscribe(orderData => { 
           if (!orderData) {
             this.currentOrder = null;
             return;
           }
 
-          // Map backend OrdersDetailsDTO to front-end Orders model
+          
           this.currentOrder = this.mapOrder(orderData);
         }, () => {
           this.currentOrder = null;
@@ -61,85 +52,70 @@ export class AgentDashboardComponent implements OnInit {
         this.currentOrder = null;
       }
     }, () => {
-      // error loading agent
+      
       this.agent = null;
       this.currentOrder = null;
     });
   }
-
-  /**
-   * Normalizes status strings by trimming, lowercasing, and replacing underscores with spaces.
-   * @param {string | undefined} s - The status string to normalize.
-   * @returns {string} The normalized status string.
-   */
+  
+  // Normalize status strings for consistent comparison
   private normalizeStatus(s?: string): string {
     return (s || '').toString().trim().toLowerCase().replace(/_/g, ' ');
   }
 
-  /**
-   * Navigates the user back to the agent details view.
-   */
+  // Navigate back to agent details
   goBack(): void {
-    this.router.navigate(['/agent-details']); // required url : http://localhost:8082/api/auth/admin/delivery-agents
+    this.router.navigate(['/agent-details']); 
   }
 
-  /**
-   * Toggles the state property to display the delivery confirmation animation for a fixed duration.
-   */
+  // Show delivery confirmation animation
   showDeliveryAnimation(): void {
-    // Set the flag to true to display the animation DIV
+    
     this.deliveryConfirmed = true;
-
-    // Animation will be visible for 3 seconds
+    
     const ANIMATION_DISPLAY_TIME = 3000;
 
     setTimeout(() => {
-      // Reset the flag to hide the animation DIV after 3 seconds
+      
       this.deliveryConfirmed = false;
     }, ANIMATION_DISPLAY_TIME);
   }
 
-  /**
-   * Submits the order delivery confirmation to the backend API.
-   * It triggers a delivery animation and then refreshes the agent's current order status after the animation completes.
-   * @param {Orders | null} order - The order object to mark as delivered.
-   */
+  // Mark current order as delivered
   markAsDelivered(order: Orders | null): void {
     if (!order || !this.agent || !this.agent.id) return;
 
     const orderId = order.id ?? order.orderID;
     const agentId = this.agent.id;
-    const ANIMATION_DURATION_MS = 2500; // Delay set for 2.5 seconds (within 2-3s range)
+    const ANIMATION_DURATION_MS = 2500; 
 
     const payload = {
       orderId: Number(orderId),
       agentId: agentId
     };
 
-    this.http.put(`${this.backendBaseUrl2}/admin/${orderId}/deliver`, payload).subscribe(() => { // required url : http://localhost:8082/api/auth/orders/admin/{orderId}/deliver
-
-      // 1. START ANIMATION IMMEDIATELY (will run for 3000ms)
+    // Send PUT request to mark order as delivered
+    this.http.put(`${this.backendBaseUrl2}/admin/${orderId}/deliver`, payload).subscribe(() => { 
+      
       this.showDeliveryAnimation();
-
-      // 2. DELAY STATE UPDATES
-      // Wait 2.5 seconds BEFORE clearing the order card content.
+      
       setTimeout(() => {
-        // 🔄 Re-fetch updated agent details
-        this.http.get<DeliveryAgent>(`${this.backendBaseUrl1}/delivery-agents/${agentId}`).subscribe(updatedAgent => { // required url : http://localhost:8082/api/auth/admin/delivery-agents/2
+        
+        this.http.get<DeliveryAgent>(`${this.backendBaseUrl1}/delivery-agents/${agentId}`).subscribe(updatedAgent => { 
           this.agent = updatedAgent;
 
-          // ✅ Clear current order state in the UI
+          
           if (!updatedAgent.currentOrderID) {
             this.currentOrder = null;
             this.currentOrderMessage = 'No current order assigned.';
           } else {
-            // Optional fallback: re-fetch order if still assigned 
-            this.http.get<any>(`${this.backendBaseUrl2}/admin/${updatedAgent.currentOrderID}`).subscribe(orderData => { // required url : http://localhost:8082/api/auth/orders/admin/{orderId}
+            
+            this.http.get<any>(`${this.backendBaseUrl2}/admin/${updatedAgent.currentOrderID}`).subscribe(orderData => { 
               this.currentOrder = this.mapOrder(orderData);
             });
           }
 
-          // ⏳ Clear temporary message after the state is fully updated
+          
           setTimeout(() => {
             this.currentOrderMessage = null;
           }, 500);
@@ -148,16 +124,11 @@ export class AgentDashboardComponent implements OnInit {
 
     }, err => {
       console.error('Failed to mark delivered', err);
-      try { console.error('Server error payload:', err.error); } catch (e) { /* ignore */ }
+      try { console.error('Server error payload:', err.error); } catch (e) {  }
     });
   }
 
-  /**
-   * Maps a raw data object received from the backend API to the local Orders model structure.
-   * This handles various potential naming conventions and ensures type safety for the front end.
-   * @param {any} orderData - The raw order data object from the API response.
-   * @returns {Orders} The mapped Orders object.
-   */
+  // Map raw order data to Orders model
   private mapOrder(orderData: any): Orders {
     return {
       id: orderData.orderId ?? orderData.id ?? null,

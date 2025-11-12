@@ -56,7 +56,8 @@
 
                             <div class="form-group-full">
                                 <label for="address" class="form-label">Address Details</label>
-                                <input id="address" type="text" formControlName="address" class="form-input" placeholder="Enter your full address"
+                                <input id="address" type="text" formControlName="address" class="form-input"
+                                    placeholder="Enter your full address"
                                     [class.is-invalid]="billingAddressForm.get('address')?.invalid && billingAddressForm.get('address')?.touched">
                                 <div *ngIf="billingAddressForm.get('address')?.hasError('required') && billingAddressForm.get('address')?.touched"
                                     class="form-feedback">Street Address is required.</div>
@@ -132,14 +133,15 @@
                 <div class="col-right">
                     <div class="summary-card sticky-top-30">
                         <div class="summary-header">
-                            <h5 class="summary-title"><i class="bi bi-bag"></i> Order Summary</h5>                        
+                            <h5 class="summary-title"><i class="bi bi-bag"></i> Order Summary</h5>
                         </div>
 
                         <div class="cart-items-list-summary">
                             <div *ngIf="cartDetails && cartDetails.items.length > 0; else emptyCart">
                                 <div *ngFor="let item of cartDetails.items" class="summary-item-line">
                                     <span class="item-name-summary">{{ item.name }} (Qty: {{ item.quantity }})</span>
-                                    <span class="item-price-summary">₹{{ item.price * item.quantity | number:'1.2-2' }}</span>
+                                    <span class="item-price-summary">₹{{ item.price * item.quantity | number:'1.2-2'
+                                        }}</span>
                                 </div>
                             </div>
                             <ng-template #emptyCart>
@@ -158,7 +160,8 @@
                             </div>
                             <div class="summary-line">
                                 <span class="summary-label">GST (5%)</span>
-                                <span class="summary-value">₹{{ (cartDetails?.totalAmount * gstPercentage) | number:'1.2-2' }}</span>
+                                <span class="summary-value">₹{{ (cartDetails?.totalAmount * gstPercentage) |
+                                    number:'1.2-2' }}</span>
                             </div>
                             <div class="total-line">
                                 <span class="total-label">Total (INR)</span>
@@ -180,5 +183,7 @@
         </div>
     </div>
 </div>
+
+
 
 <app-footer></app-footer>

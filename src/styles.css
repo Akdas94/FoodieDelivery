@@ -1,4 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
 
 html,
 body {
@@ -13,7 +13,6 @@ body {
 
 .warn-snackbar {
     background-color: #f36811;
-    /* Red */
     color: #ffffff;
     font-weight: 500;
     font-size: 15px;
